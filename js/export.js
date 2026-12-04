@@ -19,6 +19,11 @@ export function shareWhatsApp(text, phone) {
   window.open(`https://wa.me/${target}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 }
 
+// Show the morning/evening split only when both shifts have milk (otherwise it just repeats the total).
+function shiftSplit(r) {
+  return r.morning > 0 && r.evening > 0 ? `M ${num(r.morning)} | E ${num(r.evening)} | ` : '';
+}
+
 export function reportText(report, title) {
   const { totals: t, from, to } = report;
   const L = [];
@@ -34,14 +39,14 @@ export function reportText(report, title) {
   if (report.suppliers.length) {
     L.push('', '*SUPPLIERS (Collection)*');
     report.suppliers.forEach((s, i) =>
-      L.push(`${i + 1}. ${s.name}: M ${num(s.morning)} | E ${num(s.evening)} | *${kg(s.total)}*${s.amount ? ` | ${money(s.amount)}` : ''}`)
+      L.push(`${i + 1}. ${s.name}: ${shiftSplit(s)}*${kg(s.total)}*${s.amount ? ` | ${money(s.amount)}` : ''}`)
     );
   }
   if (report.buyers.length) {
     L.push('', '*BUYERS (Selling)*');
     report.buyers.forEach((b, i) =>
       L.push(
-        `${i + 1}. ${b.name}: M ${num(b.morning)} | E ${num(b.evening)} | *${kg(b.total)}*${b.amount ? ` | ${money(b.amount)}${b.unpaid > 0 ? ` (Unpaid ${money(b.unpaid)})` : ' (Paid)'}` : ''}`
+        `${i + 1}. ${b.name}: ${shiftSplit(b)}*${kg(b.total)}*${b.amount ? ` | ${money(b.amount)}${b.unpaid > 0 ? ` (Unpaid ${money(b.unpaid)})` : ' (Paid)'}` : ''}`
       )
     );
   }
