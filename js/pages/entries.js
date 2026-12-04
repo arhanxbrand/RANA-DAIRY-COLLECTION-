@@ -151,7 +151,9 @@ export async function renderQuick(root, params) {
       const q = parseFloat($('.q-qty', el).value);
       const rateRaw = $('.q-rate', el).value;
       const rate = rateRaw === '' ? null : parseFloat(rateRaw);
-      if ($('.q-qty', el).value !== '' && (!(q > 0) || (rate != null && !(rate >= 0)))) throw new Error(`Please check the quantity/rate for ${customerName(id)}.`);
+      const raw = $('.q-qty', el).value;
+      // Blank or 0 = no milk for this person: skip the row. Only negative / unreadable numbers are errors.
+      if (raw !== '' && (Number.isNaN(q) || q < 0 || (rate != null && !(rate >= 0)))) throw new Error(`Please check the quantity/rate for ${customerName(id)}.`);
       if (!(q > 0)) { sold += ex ? qty(ex) : 0; continue; }
       sold += q;
       if (ex) { if (qty(ex) !== q || (ex.rate ?? null) !== rate) updates.push([ex.id, { quantity_kg: q, rate }]); }
