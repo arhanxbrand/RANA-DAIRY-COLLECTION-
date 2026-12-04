@@ -12,5 +12,5 @@ export const CONFIG = {
   SUPABASE_ANON_KEY: 'sb_publishable_r9jae0mipTlGRoupEARvVQ_0PmgKlX9',   // publishable (public) key
 
   CURRENCY: 'Rs',          // shown before amounts
-  ALLOW_SIGNUP: true,      // set to false after you have created your own account
+  ALLOW_SIGNUP: false,     // owner account created; sign-ups closed
 };
