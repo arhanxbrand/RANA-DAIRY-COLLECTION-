@@ -2,7 +2,8 @@
 import { store, ensureLoaded } from '../api.js';
 import { buildReport } from '../calc.js';
 import { reportText, shareWhatsApp } from '../export.js';
-import { addDays, esc, fmtDate, kg, money, num, todayISO, weekRange, parseISO } from '../utils.js';
+import { $, addDays, esc, fmtDate, kg, money, num, todayISO, weekRange, parseISO } from '../utils.js';
+import { mountQuickEntry } from '../quick.js';
 import { emptyState, statCard, warnBanner } from '../ui.js';
 
 const EPS = 0.0001;
@@ -38,60 +39,67 @@ function topList(items, unit = 'KG') {
 }
 
 export async function renderDashboard(root) {
-  const today = todayISO();
-  const wk = weekRange(today, store.settings.week_start);
-  await ensureLoaded(addDays(today, -6) < wk.from ? addDays(today, -6) : wk.from);
-  const day = buildReport(store, today, today).totals;
-  const week = buildReport(store, wk.from, wk.to);
-  const w = week.totals;
-  const trend = buildReport(store, addDays(today, -6), today);
-  const suppliers = store.customers.filter((c) => c.is_supplier).length;
-  const buyers = store.customers.filter((c) => c.is_buyer).length;
-  const hasData = store.collections.length + store.sales.length > 0;
-
-  const profit =
-    w.profit == null
-      ? statCard({ label: 'Weekly profit / loss', value: '—', sub: 'Add purchase & selling rates to see it' })
-      : statCard({ label: w.profit >= 0 ? 'Weekly profit' : 'Weekly loss', value: money(Math.abs(w.profit)), tone: w.profit >= 0 ? 'ok' : 'bad', sub: `Selling ${money(w.saleAmt)} − Purchase ${money(w.purchaseAmt)}` });
-
   root.innerHTML = `
     <header class="page-head">
-      <div><h1>${esc(store.settings.business_name)}</h1><p class="muted">${fmtDate(today)}</p></div>
+      <div><h1>${esc(store.settings.business_name)}</h1><p class="muted">${fmtDate(todayISO())}</p></div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#/collection">+ Collection</a>
-        <a class="btn btn-primary" href="#/sales">+ Sale</a>
-        <a class="btn" href="#/quick">⚡ Quick entry</a>
+        <a class="btn" href="#/collection">Collection page</a>
+        <a class="btn" href="#/sales">Selling page</a>
         <button class="btn" id="share-today">Share today</button>
       </div>
     </header>
-    ${warnBanner(trend.oversoldDays)}
-    ${hasData || store.customers.length ? '' : `<div class="banner banner-info"><strong>Welcome!</strong><span>Start by adding your suppliers and buyers in <a href="#/customers">Customers</a>, then record milk in Collection and Sales.</span></div>`}
+    <section class="card" id="quick-card"></section>
+    <div id="dash-stats"></div>`;
 
-    <h2 class="section-title">Today</h2>
-    <div class="stats">
-      ${statCard({ label: 'Collected today', value: kg(day.collected), sub: `${store.collections.filter((r) => r.entry_date === today).length} entries` })}
-      ${statCard({ label: 'Sold / delivered today', value: kg(day.sold), sub: `${store.sales.filter((r) => r.entry_date === today).length} deliveries` })}
-      ${statCard({ label: 'Remaining milk', value: kg(day.remaining), tone: day.remaining < -EPS ? 'bad' : 'ok', sub: day.remaining < -EPS ? 'Sold more than collected!' : 'Collected − Sold' })}
-      ${statCard({ label: 'Morning total', value: kg(day.collMorning), sub: `Sold in morning: ${kg(day.soldMorning)}` })}
-      ${statCard({ label: 'Evening total', value: kg(day.collEvening), sub: `Sold in evening: ${kg(day.soldEvening)}` })}
-    </div>
+  const drawStats = async () => {
+    const today = todayISO();
+    const wk = weekRange(today, store.settings.week_start);
+    await ensureLoaded(addDays(today, -6) < wk.from ? addDays(today, -6) : wk.from);
+    const day = buildReport(store, today, today).totals;
+    const week = buildReport(store, wk.from, wk.to);
+    const w = week.totals;
+    const trend = buildReport(store, addDays(today, -6), today);
+    const suppliers = store.customers.filter((c) => c.is_supplier).length;
+    const buyers = store.customers.filter((c) => c.is_buyer).length;
+    const hasData = store.collections.length + store.sales.length > 0;
 
-    <h2 class="section-title">This week <small class="muted">${fmtDate(wk.from)} – ${fmtDate(wk.to)}</small></h2>
-    <div class="stats">
-      ${statCard({ label: 'Week collection', value: kg(w.collected), sub: `Morning ${num(w.collMorning)} · Evening ${num(w.collEvening)}` })}
-      ${statCard({ label: 'Week selling', value: kg(w.sold), sub: `Morning ${num(w.soldMorning)} · Evening ${num(w.soldEvening)}` })}
-      ${statCard({ label: 'Week remaining', value: kg(w.remaining), tone: w.remaining < -EPS ? 'bad' : '' })}
-      ${profit}
-      ${statCard({ label: 'Total customers', value: String(store.customers.length), sub: `${suppliers} suppliers · ${buyers} buyers` })}
-    </div>
+    const profit =
+      w.profit == null
+        ? statCard({ label: 'Weekly profit / loss', value: '—', sub: 'Set customer rates to see it' })
+        : statCard({ label: w.profit >= 0 ? 'Weekly profit' : 'Weekly loss', value: money(Math.abs(w.profit)), tone: w.profit >= 0 ? 'ok' : 'bad', sub: `Selling ${money(w.saleAmt)} − Purchase ${money(w.purchaseAmt)}` });
 
-    <div class="grid-2">
-      <section class="card"><h2>Last 7 days</h2>${hasData ? barChart(trend.days) : emptyState('No data yet', 'The chart fills in as you add entries.')}</section>
-      <section class="card">
-        <h2>Top suppliers this week</h2>${topList([...week.suppliers].sort((a, b) => b.total - a.total).slice(0, 5))}
-        <h2 class="mt">Top buyers this week</h2>${topList([...week.buyers].sort((a, b) => b.total - a.total).slice(0, 5))}
-      </section>
-    </div>`;
+    $('#dash-stats', root).innerHTML = `
+      ${warnBanner(trend.oversoldDays)}
+      ${store.customers.length ? '' : `<div class="banner banner-info"><strong>Welcome!</strong><span>Start by adding your suppliers and buyers in <a href="#/customers">Customers</a> (set each person’s rate there), then enter milk above.</span></div>`}
 
-  root.querySelector('#share-today').addEventListener('click', () => shareWhatsApp(reportText(buildReport(store, today, today), 'Daily Milk Report')));
+      <h2 class="section-title">Today</h2>
+      <div class="stats">
+        ${statCard({ label: 'Collected today', value: kg(day.collected), sub: `${store.collections.filter((r) => r.entry_date === today).length} entries` })}
+        ${statCard({ label: 'Sold / delivered today', value: kg(day.sold), sub: `${store.sales.filter((r) => r.entry_date === today).length} deliveries` })}
+        ${statCard({ label: 'Remaining milk', value: kg(day.remaining), tone: day.remaining < -EPS ? 'bad' : 'ok', sub: day.remaining < -EPS ? 'Sold more than collected!' : 'Collected − Sold' })}
+        ${statCard({ label: 'Morning total', value: kg(day.collMorning), sub: `Sold in morning: ${kg(day.soldMorning)}` })}
+        ${statCard({ label: 'Evening total', value: kg(day.collEvening), sub: `Sold in evening: ${kg(day.soldEvening)}` })}
+      </div>
+
+      <h2 class="section-title">This week <small class="muted">${fmtDate(wk.from)} – ${fmtDate(wk.to)}</small></h2>
+      <div class="stats">
+        ${statCard({ label: 'Week collection', value: kg(w.collected), sub: `Morning ${num(w.collMorning)} · Evening ${num(w.collEvening)}` })}
+        ${statCard({ label: 'Week selling', value: kg(w.sold), sub: `Morning ${num(w.soldMorning)} · Evening ${num(w.soldEvening)}` })}
+        ${statCard({ label: 'Week remaining', value: kg(w.remaining), tone: w.remaining < -EPS ? 'bad' : '' })}
+        ${profit}
+        ${statCard({ label: 'Total customers', value: String(store.customers.length), sub: `${suppliers} suppliers · ${buyers} buyers` })}
+      </div>
+
+      <div class="grid-2">
+        <section class="card"><h2>Last 7 days</h2>${hasData ? barChart(trend.days) : emptyState('No data yet', 'The chart fills in as you add entries.')}</section>
+        <section class="card">
+          <h2>Top suppliers this week</h2>${topList([...week.suppliers].sort((a, b) => b.total - a.total).slice(0, 5))}
+          <h2 class="mt">Top buyers this week</h2>${topList([...week.buyers].sort((a, b) => b.total - a.total).slice(0, 5))}
+        </section>
+      </div>`;
+  };
+
+  root.querySelector('#share-today').addEventListener('click', () => shareWhatsApp(reportText(buildReport(store, todayISO(), todayISO()), 'Daily Milk Report')));
+  await mountQuickEntry($('#quick-card', root), { title: 'Enter milk', resetDate: true, onSaved: drawStats });
+  await drawStats();
 }

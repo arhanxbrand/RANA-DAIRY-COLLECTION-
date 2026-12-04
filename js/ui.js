@@ -1,7 +1,7 @@
 // Shared UI building blocks: entry form, entry tables, edit/delete flows, report HTML.
 import { store, TABLE, addEntries, updateEntry, deleteEntry, setSalesPaid, ensureLoaded, isClosed, AppError } from './api.js';
 import { amt, defaultRate, qty, sumQty } from './calc.js';
-import { $, choose, confirmDialog, esc, fmtDate, fmtDay, kg, money, num, openModal, parseISO, shiftLabel, signedMoney, sortByName, toast } from './utils.js';
+import { $, parseNum, choose, confirmDialog, esc, fmtDate, fmtDay, kg, money, num, openModal, parseISO, shiftLabel, signedMoney, sortByName, toast } from './utils.js';
 
 const EPS = 0.0001;
 export const errMsg = (e) => (e instanceof AppError ? e.message : e?.message || 'Something went wrong. Please try again.');
@@ -53,8 +53,8 @@ export function entryFormHTML(kind, v) {
       <select name="customer" required><option value="">Select ${partyLabel(kind).toLowerCase()}…</option>${options}</select>
     </label>
     <div class="row-2">
-      <label class="field"><span>Quantity (KG)</span><input type="number" name="qty" inputmode="decimal" step="0.01" min="0" placeholder="0" value="${v.quantity_kg ?? ''}" required></label>
-      <label class="field"><span>Rate per KG ${kind === 'collection' ? '(optional)' : ''}</span><input type="number" name="rate" inputmode="decimal" step="0.01" min="0" placeholder="0" value="${v.rate ?? ''}"></label>
+      <label class="field"><span>Quantity (KG)</span><input type="text" name="qty" inputmode="decimal" placeholder="0" value="${v.quantity_kg ?? ''}" required></label>
+      <label class="field"><span>Rate per KG ${kind === 'collection' ? '(optional)' : ''}</span><input type="text" name="rate" inputmode="decimal" placeholder="0" value="${v.rate ?? ''}"></label>
     </div>
     ${kind === 'sale' ? `<div class="field"><span>Payment</span>${segRadios('paid', [['no', 'Unpaid'], ['yes', 'Paid']], v.paid ? 'yes' : 'no')}</div>` : ''}
     <div class="total-line"><span>Total amount</span><strong data-total>${money(0)}</strong></div>
@@ -75,8 +75,8 @@ export function mountEntryForm(root, kind, opts = {}) {
     date: f.date.value,
     shift: form.querySelector('[name=shift]:checked')?.value,
     customer_id: f.customer.value,
-    quantity_kg: parseFloat(f.qty.value),
-    rate: f.rate.value === '' ? null : parseFloat(f.rate.value),
+    quantity_kg: parseNum(f.qty.value),
+    rate: parseNum(f.rate.value),
     paid: kind === 'sale' ? form.querySelector('[name=paid]:checked')?.value === 'yes' : undefined,
   });
   const findDup = (v) =>

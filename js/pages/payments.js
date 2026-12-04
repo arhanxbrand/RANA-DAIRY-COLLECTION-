@@ -1,7 +1,7 @@
 // Payment tracking: money to receive from buyers, money to pay suppliers.
 import { store, addPayment, deletePayment, loadEverything, setSalesPaid } from '../api.js';
 import { amt, balances, qty } from '../calc.js';
-import { $, $$, confirmDialog, esc, fmtDate, fmtDay, money, num, openModal, shiftLabel, sortByName, todayISO, toast } from '../utils.js';
+import { $, $$, parseNum, confirmDialog, esc, fmtDate, fmtDay, money, num, openModal, shiftLabel, sortByName, todayISO, toast } from '../utils.js';
 import { badge, customerName, emptyState, errMsg, statCard } from '../ui.js';
 
 let tab = 'receive';
@@ -120,7 +120,7 @@ function payDialog(customerId, onDone) {
     body: `<form class="stack" id="pay-form" novalidate>
       <p class="muted">Total purchase ${money(b.purchased)} · paid so far ${money(b.paidOut)} · <b>balance ${money(b.payable)}</b></p>
       <div class="row-2">
-        <label class="field"><span>Amount paid</span><input name="amount" type="number" inputmode="decimal" step="0.01" min="0" value="${b.payable || ''}" required></label>
+        <label class="field"><span>Amount paid</span><input name="amount" type="text" inputmode="decimal" value="${b.payable || ''}" required></label>
         <label class="field"><span>Date</span><input name="date" type="date" value="${todayISO()}" required></label>
       </div>
       <label class="field"><span>Note (optional)</span><input name="note" maxlength="120"></label>
@@ -129,7 +129,7 @@ function payDialog(customerId, onDone) {
   $('#pay-form', m.el).addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target.elements;
-    const amount = parseFloat(f.amount.value);
+    const amount = parseNum(f.amount.value);
     if (!(amount > 0)) return toast('Enter an amount greater than 0.', 'error');
     if (!f.date.value) return toast('Select a date.', 'error');
     try {

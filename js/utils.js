@@ -41,6 +41,20 @@ export const monthRange = (y, m) => ({ from: toISO(new Date(y, m, 1)), to: toISO
 
 // ---------- numbers -----------------------------------------------------
 export const num = (n) => String(+Number(n || 0).toFixed(2));
+/**
+ * Forgiving number reader for typed input.
+ * Accepts 2, 2.5, "2,5", Urdu/Arabic digits (۲, ٢), spaces. Returns null when blank, NaN when not a number.
+ */
+export function parseNum(value) {
+  let t = String(value ?? '').trim();
+  if (!t) return null;
+  t = t
+    .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
+    .replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06f0)
+    .replace(/[\u066B\u066C,\u060C]/g, '.')
+    .replace(/\s+/g, '');
+  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN;
+}
 export const kg = (n) => `${num(n)} KG`;
 export const money = (n) =>
   `${CONFIG.CURRENCY} ${Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;

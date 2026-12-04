@@ -1,7 +1,7 @@
 // Settings: business info, rates, theme, backup/export, account. Plus the mobile "More" menu.
 import { store, saveSettings, updateCustomer, loadEverything, signOut, updatePassword } from '../api.js';
 import { backupCSV, backupExcel, backupJSON } from '../export.js';
-import { $, $$, esc, openModal, sortByName, toast } from '../utils.js';
+import { $, $$, parseNum, esc, openModal, sortByName, toast } from '../utils.js';
 import { badge, errMsg } from '../ui.js';
 
 // ---------- theme ---------------------------------------------------------------
@@ -47,8 +47,8 @@ export function renderSettings(root) {
           <label class="field"><span>Business name</span><input name="name" value="${esc(s.business_name)}" maxlength="80" required></label>
           <label class="field"><span>Week starts on</span><select name="ws">${days.map((d, i) => `<option value="${i}" ${i === s.week_start ? 'selected' : ''}>${d}</option>`).join('')}</select></label>
           <div class="row-2">
-            <label class="field"><span>Default purchase rate / KG</span><input name="pr" type="number" inputmode="decimal" step="0.01" min="0" value="${s.default_purchase_rate ?? ''}"></label>
-            <label class="field"><span>Default selling rate / KG</span><input name="sr" type="number" inputmode="decimal" step="0.01" min="0" value="${s.default_sale_rate ?? ''}"></label>
+            <label class="field"><span>Default purchase rate / KG</span><input name="pr" type="text" inputmode="decimal" value="${s.default_purchase_rate ?? ''}"></label>
+            <label class="field"><span>Default selling rate / KG</span><input name="sr" type="text" inputmode="decimal" value="${s.default_sale_rate ?? ''}"></label>
           </div>
           <p class="muted">Default rates pre-fill entry forms. A customer’s own rate (below) overrides the default.</p>
           <button class="btn btn-primary" type="submit">Save settings</button>
@@ -84,8 +84,9 @@ export function renderSettings(root) {
   $('#biz-form', root).addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target.elements;
-    const n = (el) => (el.value === '' ? null : Math.max(0, parseFloat(el.value)));
+    const n = (el) => parseNum(el.value);
     if (!f.name.value.trim()) return toast('Business name cannot be empty.', 'error');
+    if (Number.isNaN(n(f.pr)) || Number.isNaN(n(f.sr))) return toast('Rates must be numbers like 135 or 120.5.', 'error');
     try {
       await saveSettings({ business_name: f.name.value.trim(), week_start: +f.ws.value, default_purchase_rate: n(f.pr), default_sale_rate: n(f.sr) });
       toast('Settings saved');
@@ -104,8 +105,8 @@ export function renderSettings(root) {
   ratesBox.innerHTML = list.length
     ? `<div class="table-wrap"><table class="table"><thead><tr><th>Customer</th><th>Purchase rate</th><th>Selling rate</th></tr></thead><tbody>
       ${list.map((c) => `<tr data-id="${c.id}"><td class="td-name">${esc(c.name)} ${c.is_supplier ? badge('S', 'ok') : ''}${c.is_buyer ? badge('B', 'info') : ''}</td>
-        <td>${c.is_supplier ? `<input class="rate-in" data-f="purchase_rate" type="number" inputmode="decimal" step="0.01" min="0" value="${c.purchase_rate ?? ''}" placeholder="${s.default_purchase_rate ?? '—'}" aria-label="Purchase rate for ${esc(c.name)}">` : '—'}</td>
-        <td>${c.is_buyer ? `<input class="rate-in" data-f="sale_rate" type="number" inputmode="decimal" step="0.01" min="0" value="${c.sale_rate ?? ''}" placeholder="${s.default_sale_rate ?? '—'}" aria-label="Selling rate for ${esc(c.name)}">` : '—'}</td></tr>`).join('')}
+        <td>${c.is_supplier ? `<input class="rate-in" data-f="purchase_rate" type="text" inputmode="decimal" value="${c.purchase_rate ?? ''}" placeholder="${s.default_purchase_rate ?? '—'}" aria-label="Purchase rate for ${esc(c.name)}">` : '—'}</td>
+        <td>${c.is_buyer ? `<input class="rate-in" data-f="sale_rate" type="text" inputmode="decimal" value="${c.sale_rate ?? ''}" placeholder="${s.default_sale_rate ?? '—'}" aria-label="Selling rate for ${esc(c.name)}">` : '—'}</td></tr>`).join('')}
       </tbody></table></div><div class="btn-row mt"><button class="btn btn-primary" id="save-rates">Save rates</button></div>`
     : '<p class="muted">Add customers first.</p>';
   $('#save-rates', root)?.addEventListener('click', async (e) => {
@@ -116,7 +117,8 @@ export function renderSettings(root) {
         const c = store.customers.find((x) => x.id === tr.dataset.id);
         const patch = {};
         for (const inp of $$('.rate-in', tr)) {
-          const v = inp.value === '' ? null : Math.max(0, parseFloat(inp.value));
+          const v = parseNum(inp.value);
+          if (Number.isNaN(v)) throw new Error('Rates must be numbers like 135 or 120.5.');
           if ((c[inp.dataset.f] ?? null) !== v) patch[inp.dataset.f] = v;
         }
         if (Object.keys(patch).length) { await updateCustomer(c.id, patch); changed++; }

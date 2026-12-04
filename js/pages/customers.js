@@ -2,7 +2,7 @@
 import { store, addCustomer, updateCustomer, deleteCustomer, loadEverything } from '../api.js';
 import { amt, qty, sumAmt, sumQty } from '../calc.js';
 import { statementText, shareWhatsApp } from '../export.js';
-import { $, $$, choose, confirmDialog, debounce, esc, fmtDate, kg, money, openModal, sortByName, toast } from '../utils.js';
+import { $, $$, parseNum, choose, confirmDialog, debounce, esc, fmtDate, kg, money, openModal, sortByName, toast } from '../utils.js';
 import { badge, bindEntryActions, emptyState, entryTableHTML, errMsg } from '../ui.js';
 
 const filters = { text: '', type: 'all', showInactive: false };
@@ -82,8 +82,8 @@ function customerForm(c, onDone) {
         <label class="check"><input type="checkbox" name="is_buyer" ${c?.is_buyer ? 'checked' : ''}> Milk Buyer <small class="muted">(I deliver milk to them)</small></label>
       </fieldset>
       <div class="row-2">
-        <label class="field" data-for="supplier"><span>Purchase rate / KG</span><input name="purchase_rate" type="number" inputmode="decimal" step="0.01" min="0" value="${c?.purchase_rate ?? ''}" placeholder="Default: ${store.settings.default_purchase_rate ?? 'none'}"></label>
-        <label class="field" data-for="buyer"><span>Selling rate / KG</span><input name="sale_rate" type="number" inputmode="decimal" step="0.01" min="0" value="${c?.sale_rate ?? ''}" placeholder="Default: ${store.settings.default_sale_rate ?? 'none'}"></label>
+        <label class="field" data-for="supplier"><span>Purchase rate / KG</span><input name="purchase_rate" type="text" inputmode="decimal" value="${c?.purchase_rate ?? ''}" placeholder="Default: ${store.settings.default_purchase_rate ?? 'none'}"></label>
+        <label class="field" data-for="buyer"><span>Selling rate / KG</span><input name="sale_rate" type="text" inputmode="decimal" value="${c?.sale_rate ?? ''}" placeholder="Default: ${store.settings.default_sale_rate ?? 'none'}"></label>
       </div>
       <label class="field"><span>Notes</span><textarea name="notes" rows="2">${esc(c?.notes)}</textarea></label>
       ${c ? `<label class="check"><input type="checkbox" name="active" ${c.active ? 'checked' : ''}> Active <small class="muted">(inactive customers are hidden from entry forms but keep their history)</small></label>` : ''}
@@ -103,7 +103,7 @@ function customerForm(c, onDone) {
     const name = f.name.value.trim();
     if (!name) return toast('Please enter a name.', 'error');
     if (!f.is_supplier.checked && !f.is_buyer.checked) return toast('Choose Supplier, Buyer or both.', 'error');
-    const rate = (el) => (el.value === '' ? null : Math.max(0, parseFloat(el.value)));
+    const rate = (el) => parseNum(el.value);
     const data = {
       name,
       phone: f.phone.value.trim() || null,
@@ -115,6 +115,7 @@ function customerForm(c, onDone) {
       notes: f.notes.value.trim() || null,
       ...(c ? { active: f.active.checked } : {}),
     };
+    if (Number.isNaN(data.purchase_rate) || Number.isNaN(data.sale_rate)) return toast('Rate must be a number like 135 or 120.5.', 'error');
     if (store.customers.some((x) => x.id !== c?.id && x.name.trim().toLowerCase() === name.toLowerCase())) {
       const ok = await confirmDialog({ title: 'Same name exists', message: `A customer named <b>${esc(name)}</b> already exists. Add another one anyway?`, confirmText: 'Yes, save' });
       if (!ok) return;
