@@ -153,7 +153,7 @@ export async function renderQuick(root, params) {
       const rate = rateRaw === '' ? null : parseFloat(rateRaw);
       const raw = $('.q-qty', el).value;
       // Blank or 0 = no milk for this person: skip the row. Only negative / unreadable numbers are errors.
-      if (raw !== '' && (Number.isNaN(q) || q < 0 || (rate != null && !(rate >= 0)))) throw new Error(`Please check the quantity/rate for ${customerName(id)}.`);
+      if (raw !== '' && (Number.isNaN(q) || q < 0 || (rate != null && !(rate >= 0)))) throw new Error(`${customerName(id)}: quantity "${raw}" / rate "${rateRaw}" is not valid. Use plain numbers like 2 or 2.5 (no minus sign).`);
       if (!(q > 0)) { sold += ex ? qty(ex) : 0; continue; }
       sold += q;
       if (ex) { if (qty(ex) !== q || (ex.rate ?? null) !== rate) updates.push([ex.id, { quantity_kg: q, rate }]); }
