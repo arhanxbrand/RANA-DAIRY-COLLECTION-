@@ -107,14 +107,17 @@ begin
   if tg_op in ('UPDATE', 'DELETE') then d_old := old.entry_date; end if;
   if tg_op in ('INSERT', 'UPDATE') then d_new := new.entry_date; end if;
 
-  if tg_op = 'UPDATE' and tg_table_name = 'sales'
-     and new.paid is distinct from old.paid
-     and new.customer_id = old.customer_id
-     and new.entry_date  = old.entry_date
-     and new.shift       = old.shift
-     and new.quantity_kg = old.quantity_kg
-     and new.rate is not distinct from old.rate then
-    return new;
+  -- Only the sales table has a "paid" column, so this is nested (not one big AND)
+  -- to make sure "new.paid" is never evaluated for the collections table.
+  if tg_op = 'UPDATE' and tg_table_name = 'sales' then
+    if new.paid is distinct from old.paid
+       and new.customer_id = old.customer_id
+       and new.entry_date  = old.entry_date
+       and new.shift       = old.shift
+       and new.quantity_kg = old.quantity_kg
+       and new.rate is not distinct from old.rate then
+      return new;
+    end if;
   end if;
 
   if exists (
