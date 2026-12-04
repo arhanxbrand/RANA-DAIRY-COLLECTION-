@@ -8,8 +8,8 @@
 // Find both values in: Supabase Dashboard -> Project Settings -> API
 // ---------------------------------------------------------------------
 export const CONFIG = {
-  SUPABASE_URL: '',        // e.g. 'https://abcdxyz.supabase.co'
-  SUPABASE_ANON_KEY: '',   // the "anon public" key (starts with eyJ...)
+  SUPABASE_URL: 'https://stwzucfldakxggxysmpt.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_r9jae0mipTlGRoupEARvVQ_0PmgKlX9',   // publishable (public) key
 
   CURRENCY: 'Rs',          // shown before amounts
   ALLOW_SIGNUP: true,      // set to false after you have created your own account
