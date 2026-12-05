@@ -1,5 +1,5 @@
 // Admin screen (#/admin): login, upload / edit / delete designs, edit profile.
-import { getUser, login, logout, getProfile, getWorks, saveProfile, updateWork, deleteWork, uploadWork, publicUrl, CATEGORIES, STORAGE_LIMIT } from './db.js';
+import { getUser, login, logout, getSite, saveProfile, updateWork, deleteWork, uploadWork, publicUrl, CATEGORIES, STORAGE_LIMIT } from './db.js';
 import { $, esc, toast, fmtBytes } from './ui.js';
 
 let root;
@@ -18,21 +18,31 @@ function renderLogin() {
     <div class="admin-wrap narrow">
       <a class="muted back" href="#/">← Back to site</a>
       <h1>Admin login</h1>
-      <form id="login" class="form" autocomplete="on">
-        <label>Email<input name="email" type="email" autocomplete="username" required></label>
-        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <form id="login" class="form">
+        <label>GitHub token<input name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_..." required></label>
         <p class="error" id="err" hidden></p>
         <button class="btn btn-primary" type="submit">Log in</button>
       </form>
+      <details class="card help">
+        <summary>Token kaise banate hain? (sirf ek baar)</summary>
+        <ol>
+          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Yeh GitHub page</a> kholo (login karo).</li>
+          <li><strong>Token name:</strong> portfolio. <strong>Expiration:</strong> 1 year (ya No expiration).</li>
+          <li><strong>Repository access</strong> mein <em>Only select repositories</em> chuno aur <em>RANA-DAIRY-COLLECTION-</em> chuno.</li>
+          <li><strong>Permissions → Repository permissions → Contents</strong> ko <em>Read and write</em> karo.</li>
+          <li>Neeche <strong>Generate token</strong> dabao, token copy karo aur yahan paste karke Log in dabao.</li>
+        </ol>
+        <p class="muted">Token sirf aap ke apne browser mein save hota hai. Kisi ko mat dena.</p>
+      </details>
     </div>`;
   $('#login', root).addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target;
     const btn = f.querySelector('button');
     btn.disabled = true;
-    btn.textContent = 'Logging in…';
+    btn.textContent = 'Checking…';
     try {
-      await login(f.email.value.trim(), f.password.value);
+      await login(f.token.value);
       renderAdmin(root);
     } catch (err) {
       const box = $('#err', root);
@@ -48,13 +58,13 @@ async function renderPanel(user) {
   root.innerHTML = '<div class="splash"><div class="spinner"></div></div>';
   let profile, works;
   try {
-    [profile, works] = await Promise.all([getProfile(), getWorks()]);
+    ({ profile, works } = await getSite(true));
   } catch (e) {
     root.innerHTML = `<div class="admin-wrap narrow"><p class="error">${esc(e.message)}</p><button class="btn" id="out">Log out</button></div>`;
     $('#out', root).addEventListener('click', async () => { await logout(); renderAdmin(root); });
     return;
   }
-  const isOwner = !profile || profile.owner_id === user.id;
+  const isOwner = true; // the token itself proves write access to this repo
   let tab = 'designs';
 
   const shell = () => {
@@ -89,7 +99,7 @@ async function renderPanel(user) {
           <label class="drop" id="drop">
             <input type="file" id="files" accept="image/*" multiple hidden>
             <strong>Tap karke designs chuno</strong>
-            <span class="muted">Ek saath kai images chun sakte ho (JPG, PNG, WebP). Automatic chhoti ho kar save hongi.</span>
+            <span class="muted">Ek saath kai images chun sakte ho (JPG, PNG, WebP). Automatic chhoti ho kar save hongi. Upload mein thora waqt lag sakta hai.</span>
             <span id="picked" class="muted"></span>
           </label>
           <div class="row2">
@@ -137,8 +147,8 @@ async function renderPanel(user) {
           failed.push(ex.message);
         }
       }
-      works = await getWorks().catch(() => works);
-      if (ok) toast(`${ok} design upload ho gaye`);
+      works = await getSite(true).then((x) => x.works).catch(() => works);
+      if (ok) toast(`${ok} design upload ho gaye. Website par 1-2 minute mein nazar aayenge.`);
       if (failed.length) toast(failed[0], 'err');
       draw();
     });

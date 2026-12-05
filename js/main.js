@@ -1,5 +1,5 @@
 // Public portfolio page. The admin screen (#/admin) is loaded only when asked for.
-import { initClient, getProfile, getWorks, publicUrl, CATEGORIES } from './db.js';
+import { initClient, getSite, publicUrl, CATEGORIES } from './db.js';
 import { $, esc, waLink } from './ui.js';
 
 const app = document.getElementById('app');
@@ -35,7 +35,7 @@ async function renderSite() {
   document.body.classList.remove('is-admin');
   let profile = null, works = [];
   try {
-    [profile, works] = await Promise.all([getProfile(), getWorks()]);
+    ({ profile, works } = await getSite());
   } catch (e) {
     return fail(e);
   }

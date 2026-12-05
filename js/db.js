@@ -1,85 +1,186 @@
-// Data layer: Supabase client, auth, profile, works and image upload.
-// Only the public publishable key is used. Row Level Security + login protect everything.
+// Data layer on GitHub only (no database, no third-party server):
+//  - public visitors read  data/site.json  and  images/*  from this same website
+//  - the owner (Admin page) saves them through the GitHub API with a personal access token.
 import { CONFIG } from './config.js';
 
-const SUPABASE_ESM = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
-const BUCKET = 'portfolio';
+const { GH_OWNER: OWNER, GH_REPO: REPO, GH_BRANCH: BRANCH } = CONFIG;
+const API = 'https://api.github.com';
+const DATA_PATH = 'data/site.json';
+const TOKEN_KEY = 'pf_gh_token';
 
 export const CATEGORIES = ['Logo / Branding', 'Social Media', 'Poster / Print', 'Thumbnail / Video'];
-export const STORAGE_LIMIT = 1024 * 1024 * 1024; // free plan: 1 GB of files
+export const STORAGE_LIMIT = 1024 * 1024 * 1024; // GitHub recommends keeping a repo under ~1 GB
 
-let sb = null;
+let adminMode = false;
+let cache = null;
 
-function friendly(err) {
-  const msg = err?.message || String(err);
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return new Error('Internet nahi chal raha. Check karke dobara try karo.');
-  if (/Invalid login credentials/i.test(msg)) return new Error('Email ya password galat hai.');
-  if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return new Error('Server tak nahi pahunch saka. Internet check karo.');
-  if (err?.code === '42P01' || /does not exist|schema cache/i.test(msg)) return new Error('Database tables nahi mile. supabase/portfolio.sql Supabase SQL Editor mein run karo.');
-  if (/row-level security|violates row/i.test(msg)) return new Error('Is account ko edit ki ijazat nahi hai.');
-  return new Error(msg);
-}
-
-// Never wait forever on a slow or blocked network: fail with a clear message instead.
+// ---------- helpers ---------------------------------------------------------
 function withTimeout(promise, ms, message) {
   let t;
   const timer = new Promise((_, reject) => { t = setTimeout(() => reject(new Error(message)), ms); });
   return Promise.race([Promise.resolve(promise), timer]).finally(() => clearTimeout(t));
 }
 
-async function q(promise) {
+const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
+const setToken = (v) => { try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch { /* private mode */ } };
+
+async function gh(path, { method = 'GET', body, ms = 30000 } = {}) {
+  const token = getToken();
+  if (!token) throw new Error('Pehle token se login karo.');
+  let res;
   try {
-    const { data, error } = await withTimeout(promise, 20000, 'Server se jawab nahi aa raha (Supabase tak net nahi pahunch raha). Net badal kar ya thori der baad dobara try karo.');
-    if (error) throw error;
-    return data;
+    res = await withTimeout(
+      fetch(`${API}${path}`, {
+        method,
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+        body: body ? JSON.stringify(body) : undefined,
+      }),
+      ms,
+      'GitHub se jawab nahi aa raha. Net check karke dobara try karo.'
+    );
   } catch (e) {
-    throw friendly(e);
+    if (/jawab nahi/.test(e.message)) throw e;
+    throw new Error('GitHub tak nahi pahunch saka. Net check karo.');
+  }
+  if (res.status === 401) { setToken(''); throw new Error('Token galat ya expire ho gaya. Dobara login karo.'); }
+  if (res.status === 403 || res.status === 404) {
+    const j = await res.json().catch(() => ({}));
+    const err = new Error(res.status === 404 ? 'Repo ya file nahi mili, ya token ko is repo ki permission nahi hai.' : (j.message || 'GitHub ne mana kar diya (permission ya limit).'));
+    err.status = res.status;
+    throw err;
+  }
+  if (!res.ok) {
+    const j = await res.json().catch(() => ({}));
+    const err = new Error(j.message || `GitHub error ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+const utf8ToB64 = (s) => {
+  const bytes = new TextEncoder().encode(s);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+};
+const b64ToUtf8 = (b64) => {
+  const bin = atob(b64.replace(/\n/g, ''));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+};
+const blobToB64 = (blob) =>
+  new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.onerror = () => reject(new Error('File padh nahi saka.'));
+    r.readAsDataURL(blob);
+  });
+
+const normalize = (d) => ({ profile: d?.profile || {}, works: Array.isArray(d?.works) ? d.works : [] });
+
+// ---------- client / auth ---------------------------------------------------
+export async function initClient() { /* nothing to load: no third-party library needed */ }
+
+export async function getUser() { return getToken() ? { id: 'owner' } : null; }
+
+export async function login(token) {
+  token = token.trim();
+  if (!token) throw new Error('Token paste karo.');
+  setToken(token);
+  try {
+    const repo = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!repo.permissions?.push) throw new Error('Is token ko is repo mein likhne (Contents: Read and write) ki permission nahi hai.');
+  } catch (e) {
+    setToken('');
+    throw e;
   }
 }
+export async function logout() { setToken(''); adminMode = false; cache = null; }
 
-export async function initClient() {
-  if (sb) return sb;
-  try {
-    const { createClient } = await withTimeout(import(SUPABASE_ESM), 20000, 'x');
-    sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true },
-    });
-  } catch (e) {
-    throw new Error('Website ki library (cdn.jsdelivr.net) load nahi hui. Aap ke net par woh site shayad block ya slow hai. Net badal kar dobara try karo.');
+// ---------- reads ------------------------------------------------------------
+export async function getSite(fresh = false) {
+  if (fresh) {
+    adminMode = true;
+    const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(BRANCH)}`);
+    cache = { ...normalize(JSON.parse(b64ToUtf8(f.content))), sha: f.sha };
+    return cache;
   }
-  return sb;
+  adminMode = false;
+  try {
+    const res = await withTimeout(fetch(`${DATA_PATH}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-cache' }), 20000, 'Website ka data load nahi hua. Net check karke dobara try karo.');
+    if (!res.ok) throw new Error('Website ka data nahi mila.');
+    return normalize(await res.json());
+  } catch (e) {
+    throw e.message ? e : new Error('Website ka data load nahi hua.');
+  }
 }
+export const getProfile = async (fresh) => (await getSite(fresh)).profile;
+export const getWorks = async (fresh) => (await getSite(fresh)).works;
 
-// ---------- auth ----------------------------------------------------------
-export async function getUser() {
-  const { data } = await sb.auth.getSession();
-  return data.session?.user || null;
-}
-export const login = (email, password) => q(sb.auth.signInWithPassword({ email, password }));
-export const logout = () => sb.auth.signOut();
-
-// ---------- public reads ---------------------------------------------------
-export const getProfile = () => q(sb.from('site_profile').select('*').eq('id', 1).maybeSingle());
-export const getWorks = () => q(sb.from('works').select('*').order('featured', { ascending: false }).order('created_at', { ascending: false }));
-
+// Public site: relative file on this website. Admin: straight from the repo (updates faster than Pages).
 export function publicUrl(path) {
-  return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  return adminMode ? `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${path}` : path;
 }
 
-// ---------- owner writes ----------------------------------------------------
-export async function saveProfile(values) {
-  const existing = await getProfile();
-  const row = { ...values, updated_at: new Date().toISOString() };
-  if (existing) return q(sb.from('site_profile').update(row).eq('id', 1).select().single());
-  return q(sb.from('site_profile').insert({ id: 1, ...row }).select().single()); // first login becomes the owner
+// ---------- writes (serialised so two saves never collide) -------------------
+let chain = Promise.resolve();
+const serial = (fn) => { const run = chain.then(fn, fn); chain = run.catch(() => {}); return run; };
+
+async function updateSite(mutator, message, attempt = 0) {
+  const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(BRANCH)}`);
+  const data = normalize(JSON.parse(b64ToUtf8(f.content)));
+  const next = mutator(data) || data;
+  try {
+    const r = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}`, {
+      method: 'PUT',
+      body: { message, branch: BRANCH, sha: f.sha, content: utf8ToB64(JSON.stringify(next, null, 2) + '\n') },
+    });
+    cache = { ...next, sha: r.content.sha };
+    return next;
+  } catch (e) {
+    if ((e.status === 409 || e.status === 422) && attempt < 2) return updateSite(mutator, message, attempt + 1);
+    throw e;
+  }
 }
 
-export const updateWork = (id, values) => q(sb.from('works').update(values).eq('id', id).select().single());
+export const saveProfile = (values) =>
+  serial(async () => (await updateSite((d) => { d.profile = { ...values }; }, 'Update profile')).profile);
 
-export async function deleteWork(work) {
-  await q(sb.storage.from(BUCKET).remove([work.image_path, work.thumb_path]));
-  await q(sb.from('works').delete().eq('id', work.id));
+export const updateWork = (id, values) =>
+  serial(async () => {
+    let out;
+    await updateSite((d) => {
+      const w = d.works.find((x) => x.id === id);
+      if (!w) throw new Error('Design nahi mila.');
+      Object.assign(w, values);
+      out = { ...w };
+    }, 'Edit design');
+    return out;
+  });
+
+async function putFile(path, blob) {
+  return gh(`/repos/${OWNER}/${REPO}/contents/${path}`, {
+    method: 'PUT',
+    ms: 120000,
+    body: { message: `Add ${path}`, branch: BRANCH, content: await blobToB64(blob) },
+  });
 }
+
+async function removeFile(path) {
+  try {
+    const f = await gh(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${encodeURIComponent(BRANCH)}`);
+    await gh(`/repos/${OWNER}/${REPO}/contents/${path}`, { method: 'DELETE', body: { message: `Remove ${path}`, branch: BRANCH, sha: f.sha } });
+  } catch (e) {
+    if (e.status !== 404) throw e; // already gone is fine
+  }
+}
+
+export const deleteWork = (work) =>
+  serial(async () => {
+    await updateSite((d) => { d.works = d.works.filter((x) => x.id !== work.id); }, `Delete ${work.title}`);
+    await removeFile(work.image_path); // list is updated first, so the site never points to a missing file
+    await removeFile(work.thumb_path);
+  });
 
 // ---------- image upload (compress in the browser first) ---------------------
 function loadImage(file) {
@@ -116,23 +217,24 @@ export async function uploadWork(file, { title, category, description, featured 
     const full = await resize(img, 1800, 0.85);
     const thumb = await resize(img, 640, 0.8);
     const id = crypto.randomUUID();
-    const imagePath = `works/${id}.${full.ext}`;
-    const thumbPath = `works/${id}-thumb.${thumb.ext}`;
-    const opts = { contentType: full.blob.type, cacheControl: '31536000', upsert: false };
-    await q(sb.storage.from(BUCKET).upload(imagePath, full.blob, opts));
-    try {
-      await q(sb.storage.from(BUCKET).upload(thumbPath, thumb.blob, { ...opts, contentType: thumb.blob.type }));
-      return await q(
-        sb.from('works').insert({
-          id, title, category, description: description || null, featured: !!featured,
-          image_path: imagePath, thumb_path: thumbPath, width: full.width, height: full.height,
-          size_bytes: full.blob.size + thumb.blob.size,
-        }).select().single()
-      );
-    } catch (e) {
-      await sb.storage.from(BUCKET).remove([imagePath, thumbPath]); // do not leave orphan files behind
-      throw e;
-    }
+    const work = {
+      id, title, category, description: description || null, featured: !!featured,
+      image_path: `images/${id}.${full.ext}`, thumb_path: `images/${id}-thumb.${thumb.ext}`,
+      width: full.width, height: full.height, size_bytes: full.blob.size + thumb.blob.size,
+      created_at: new Date().toISOString(),
+    };
+    return await serial(async () => {
+      await putFile(work.image_path, full.blob);
+      try {
+        await putFile(work.thumb_path, thumb.blob);
+        await updateSite((d) => { d.works.unshift(work); }, `Add ${title}`);
+      } catch (e) {
+        await removeFile(work.image_path).catch(() => {});
+        await removeFile(work.thumb_path).catch(() => {});
+        throw e;
+      }
+      return work;
+    });
   } finally {
     URL.revokeObjectURL(url);
   }
