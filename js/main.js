@@ -3,7 +3,7 @@ import { initClient, getSite, publicUrl, CATEGORIES } from './db.js';
 import { $, esc, waLink } from './ui.js';
 
 const app = document.getElementById('app');
-const PAGE = 9; // designs shown before "Show more" (keeps the page short)
+const PAGE = 8; // designs shown before "Show more" (keeps the page short)
 const PICKS_KEY = 'pf_picks';
 const BRAND = 'ADEEL DESIGN';
 const DEV = 'ADEEL ASHRAF';
@@ -55,7 +55,8 @@ async function renderSite() {
 
   const allCats = [...CATEGORIES.filter((c) => works.some((w) => w.category === c)), ...new Set(works.map((w) => w.category).filter((c) => !CATEGORIES.includes(c)))];
   const coverOf = (c) => works.find((w) => w.category === c); // works are newest first
-  const spot = (works.filter((w) => w.featured).length ? works.filter((w) => w.featured) : works).slice(0, 8);
+  const spot = works.filter((w) => w.featured).slice(0, 8); // only designs you starred, so nothing is repeated by default
+  const multi = allCats.length > 1; // style cards and filter chips only make sense with 2+ styles
   const hire = waLink(p.whatsapp, 'Hi! I saw your portfolio and I would like to hire you for a design.');
   const devLink = waLink(p.whatsapp, `Hi ${DEV}, I saw your portfolio website and I would like a website for my business.`);
   const hireBtn = hire ? `<a class="btn btn-primary" href="${hire}" target="_blank" rel="noopener">Hire me on WhatsApp</a>` : '';
@@ -67,7 +68,7 @@ async function renderSite() {
     <header class="nav">
       <a class="brand" href="#top"><i class="logo-dot"></i><span>ADEEL</span> <em>DESIGN</em></a>
       <nav>
-        ${works.length ? '<a href="#styles">Styles</a><a href="#work">Work</a>' : ''}
+        ${works.length ? `${multi ? '<a href="#styles">Styles</a>' : ''}<a href="#work">Work</a>` : ''}
         ${p.about ? '<a href="#about">About</a>' : ''}
         <a href="#contact">Contact</a>
         ${works.length ? '<button class="picks-btn" id="picks-open" aria-label="My picks">♥ <b id="picks-n">0</b></button>' : ''}
@@ -87,20 +88,20 @@ async function renderSite() {
       ${allCats.length ? `<div class="marquee" aria-hidden="true"><div class="track">${[...allCats, ...allCats, ...allCats, ...allCats].map((c) => `<span>${esc(c)}</span><i>✦</i>`).join('')}</div></div>` : ''}
 
       ${works.length ? `
-      <section class="section reveal" id="spotlight">
+      ${spot.length ? `<section class="section reveal" id="spotlight">
         <div class="section-head"><h2>Spotlight</h2><span class="muted">swipe →</span></div>
         <div class="rail">${spot.map((w) => `<button class="card-big" data-id="${w.id}" aria-label="${esc(w.title)}">${img(w.thumb_path, w.title, w)}<span><strong>${esc(w.title)}</strong><small>${esc(w.category)}</small></span></button>`).join('')}</div>
-      </section>
+      </section>` : ''}
 
-      <section class="section reveal" id="styles">
+      ${multi ? `<section class="section reveal" id="styles">
         <div class="section-head"><h2>Pick a style</h2></div>
         <div class="cats">${allCats.map((c) => { const cv = coverOf(c); return `<button class="cat" data-cat="${esc(c)}">${img(cv.thumb_path, c, cv)}<span><strong>${esc(c)}</strong><small>${(n => `${n} ${n === 1 ? 'design' : 'designs'}`)(works.filter((w) => w.category === c).length)}</small></span></button>`; }).join('')}</div>
-      </section>
+      </section>` : ''}
 
       <section class="section reveal" id="work">
         <div class="section-head"><h2>All work</h2><span class="muted" id="count"></span></div>
         <p class="hint">Tap the ♥ on designs you like, then send me your shortlist on WhatsApp.</p>
-        <div class="chips" id="chips"><button class="chip active" data-cat="">All</button>${allCats.map((c) => `<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+        ${multi ? `<div class="chips" id="chips"><button class="chip active" data-cat="">All</button>${allCats.map((c) => `<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
         <div class="grid" id="grid"></div>
         <div class="more"><button class="btn" id="more">Show more</button></div>
       </section>` : `<section class="section empty"><h2>Portfolio coming soon</h2><p class="muted">New work will appear here shortly.</p></section>`}
@@ -166,8 +167,8 @@ async function renderSite() {
     app.querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x.dataset.cat === c));
     draw();
   };
-  $('#chips', app).addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) setFilter(b.dataset.cat); });
-  $('.cats', app).addEventListener('click', (e) => {
+  $('#chips', app)?.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) setFilter(b.dataset.cat); });
+  $('.cats', app)?.addEventListener('click', (e) => {
     const b = e.target.closest('.cat');
     if (!b) return;
     setFilter(b.dataset.cat);
@@ -233,7 +234,7 @@ async function renderSite() {
     if (t) openLb(shown.slice(0, limit), Number(t.dataset.i));
   });
   grid.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('tile')) { e.preventDefault(); e.target.click(); } });
-  $('.rail', app).addEventListener('click', (e) => {
+  $('.rail', app)?.addEventListener('click', (e) => {
     const b = e.target.closest('.card-big');
     if (b) openLb(spot, spot.findIndex((w) => w.id === b.dataset.id));
   });

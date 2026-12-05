@@ -240,3 +240,19 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); }
 .devband h2 { font-size: clamp(1.3rem, 4vw, 1.9rem); margin-bottom: .4rem; }
 .devband p { margin: 0 0 .4rem; max-width: 52ch; }
 .devband .eyebrow { margin-bottom: .5rem; }
+
+/* ---------- fixes: no sideways overflow, 2 columns on phones ---------- */
+html, body { overflow-x: clip; max-width: 100%; }
+.grid { columns: 3 260px; column-gap: 12px; }
+.tile { margin-bottom: 12px; }
+@media (max-width: 640px) {
+  .grid { columns: 2; column-gap: 10px; }
+  .tile { margin-bottom: 10px; border-radius: 14px; }
+  .tile-cap { padding: 1.6rem .6rem .55rem; }
+  .tile-cap strong { font-size: .8rem; line-height: 1.2; }
+  .tile-cap small { display: none; }
+  .tile .heart { width: 34px; height: 34px; top: 7px; right: 7px; font-size: 1rem; }
+  .hero { padding-top: 2.5rem; padding-bottom: 2rem; }
+}
+main { overflow-x: clip; } /* the glow blobs must never widen the page */
+.b1 { right: -40px; }
