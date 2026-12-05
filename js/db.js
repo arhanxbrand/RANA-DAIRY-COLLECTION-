@@ -26,7 +26,7 @@ const setToken = (v) => { try { v ? localStorage.setItem(TOKEN_KEY, v) : localSt
 
 async function gh(path, { method = 'GET', body, ms = 30000 } = {}) {
   const token = getToken();
-  if (!token) throw new Error('Pehle token se login karo.');
+  if (!token) throw new Error('Please log in with your token first.');
   let res;
   try {
     res = await withTimeout(
@@ -36,22 +36,22 @@ async function gh(path, { method = 'GET', body, ms = 30000 } = {}) {
         body: body ? JSON.stringify(body) : undefined,
       }),
       ms,
-      'GitHub se jawab nahi aa raha. Net check karke dobara try karo.'
+      'GitHub is not responding. Check your internet and try again.'
     );
   } catch (e) {
-    if (/jawab nahi/.test(e.message)) throw e;
-    throw new Error('GitHub tak nahi pahunch saka. Net check karo.');
+    if (/not responding/.test(e.message)) throw e;
+    throw new Error('Could not reach GitHub. Check your internet connection.');
   }
-  if (res.status === 401) { setToken(''); throw new Error('Token galat ya expire ho gaya. Dobara login karo.'); }
+  if (res.status === 401) { setToken(''); throw new Error('Your token is wrong or has expired. Please log in again.'); }
   if (res.status === 403 || res.status === 404) {
     const j = await res.json().catch(() => ({}));
     const denied = /not accessible by personal access token/i.test(j.message || '');
     const err = new Error(
       denied
-        ? 'Token ko likhne ki ijazat nahi. GitHub → Settings → Personal access tokens mein apna token kholo, Contents ko "Read and write" karo aur Update dabao.'
+        ? 'This token is not allowed to save changes. In GitHub, open Settings → Personal access tokens, open your token, set Contents to "Read and write" and press Update.'
         : res.status === 404
-          ? 'Repo ya file nahi mili, ya token ko is repo ki permission nahi hai.'
-          : (j.message || 'GitHub ne mana kar diya (permission ya limit).')
+          ? 'Repository or file not found, or the token has no access to this repository.'
+          : (j.message || 'GitHub refused the request (permission or rate limit).')
     );
     err.status = res.status;
     throw err;
@@ -79,7 +79,7 @@ const blobToB64 = (blob) =>
   new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(String(r.result).split(',')[1]);
-    r.onerror = () => reject(new Error('File padh nahi saka.'));
+    r.onerror = () => reject(new Error('Could not read the file.'));
     r.readAsDataURL(blob);
   });
 
@@ -92,11 +92,11 @@ export async function getUser() { return getToken() ? { id: 'owner' } : null; }
 
 export async function login(token) {
   token = token.trim();
-  if (!token) throw new Error('Token paste karo.');
+  if (!token) throw new Error('Please paste your token.');
   setToken(token);
   try {
     const repo = await gh(`/repos/${OWNER}/${REPO}`);
-    if (!repo.permissions?.push) throw new Error('Is token ko is repo mein likhne (Contents: Read and write) ki permission nahi hai.');
+    if (!repo.permissions?.push) throw new Error('This token needs Contents: Read and write permission on this repository.');
   } catch (e) {
     setToken('');
     throw e;
@@ -114,11 +114,11 @@ export async function getSite(fresh = false) {
   }
   adminMode = false;
   try {
-    const res = await withTimeout(fetch(`${DATA_PATH}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-cache' }), 20000, 'Website ka data load nahi hua. Net check karke dobara try karo.');
-    if (!res.ok) throw new Error('Website ka data nahi mila.');
+    const res = await withTimeout(fetch(`${DATA_PATH}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-cache' }), 20000, 'Could not load the website data. Check your internet and try again.');
+    if (!res.ok) throw new Error('Website data not found.');
     return normalize(await res.json());
   } catch (e) {
-    throw e.message ? e : new Error('Website ka data load nahi hua.');
+    throw e.message ? e : new Error('Could not load the website data.');
   }
 }
 export const getProfile = async (fresh) => (await getSite(fresh)).profile;
@@ -158,7 +158,7 @@ export const updateWork = (id, values) =>
     let out;
     await updateSite((d) => {
       const w = d.works.find((x) => x.id === id);
-      if (!w) throw new Error('Design nahi mila.');
+      if (!w) throw new Error('Design not found.');
       Object.assign(w, values);
       out = { ...w };
     }, 'Edit design');
@@ -195,7 +195,7 @@ function loadImage(file) {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => resolve({ img, url });
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`"${file.name}" image nahi khul saki. JPG, PNG ya WebP file chuno.`)); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`"${file.name}" could not be opened. Please choose a JPG, PNG or WebP image.`)); };
     img.src = url;
   });
 }
@@ -218,7 +218,7 @@ async function resize(img, maxSide, quality) {
 }
 
 export async function uploadWork(file, { title, category, description, featured }) {
-  if (!/^image\//.test(file.type)) throw new Error(`"${file.name}" image file nahi hai.`);
+  if (!/^image\//.test(file.type)) throw new Error(`"${file.name}" is not an image file.`);
   const { img, url } = await loadImage(file);
   try {
     const full = await resize(img, 1800, 0.85);

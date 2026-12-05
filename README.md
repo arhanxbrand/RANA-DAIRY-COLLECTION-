@@ -3,6 +3,8 @@
 Dark, premium portfolio website on GitHub Pages. Visitors see your work and contact you on WhatsApp or email.
 You use a hidden Admin page (`/#/admin`) to add, edit or delete designs yourself. No code needed.
 
+- Clients can tap ♥ on designs they like and send their shortlist to you on WhatsApp. The page stays short: spotlight carousel, style cards, and "Show more" (9 at a time).
+- Upload many designs at once, each with its own title and category.
 - Plain HTML/CSS/JS, no build step, no database, no third-party server.
 - Your designs are stored in this repo: `data/site.json` (profile + list) and `images/` (compressed WebP, max 1800px plus a 640px preview).
 - The Admin page saves through the GitHub API with a personal access token (fine-grained, **Contents: Read and write** on this repo only). The token is typed once and stays only in your own browser (localStorage). It is never in the code.
