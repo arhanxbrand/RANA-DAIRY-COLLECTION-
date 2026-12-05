@@ -5,6 +5,8 @@ import { $, esc, waLink } from './ui.js';
 const app = document.getElementById('app');
 const PAGE = 9; // designs shown before "Show more" (keeps the page short)
 const PICKS_KEY = 'pf_picks';
+const BRAND = 'ADEEL DESIGN';
+const DEV = 'ADEEL ASHRAF';
 
 function fail(e) {
   app.innerHTML = `<div class="splash"><div><p>${esc(e.message)}</p><button class="btn btn-primary" id="retry">Try again</button></div></div>`;
@@ -45,8 +47,8 @@ async function renderSite() {
     return fail(e);
   }
   const p = profile || {};
-  const name = p.name || 'Graphic Designer';
-  document.title = p.name ? `${p.name} · Graphic Designer` : 'Graphic Designer Portfolio';
+  const name = BRAND;
+  document.title = `${BRAND} · Graphic Designer`;
   const site = location.href.split('#')[0];
   const byId = new Map(works.map((w) => [w.id, w]));
   let picks = readPicks().filter((id) => byId.has(id));
@@ -55,6 +57,7 @@ async function renderSite() {
   const coverOf = (c) => works.find((w) => w.category === c); // works are newest first
   const spot = (works.filter((w) => w.featured).length ? works.filter((w) => w.featured) : works).slice(0, 8);
   const hire = waLink(p.whatsapp, 'Hi! I saw your portfolio and I would like to hire you for a design.');
+  const devLink = waLink(p.whatsapp, `Hi ${DEV}, I saw your portfolio website and I would like a website for my business.`);
   const hireBtn = hire ? `<a class="btn btn-primary" href="${hire}" target="_blank" rel="noopener">Hire me on WhatsApp</a>` : '';
   const mailBtn = p.email ? `<a class="btn" href="mailto:${esc(p.email)}">Email me</a>` : '';
   const igUrl = p.instagram ? (/^https?:/.test(p.instagram) ? p.instagram : 'https://instagram.com/' + p.instagram.replace(/^@/, '')) : '';
@@ -62,7 +65,7 @@ async function renderSite() {
 
   app.innerHTML = `
     <header class="nav">
-      <a class="brand" href="#top"><i class="logo-dot"></i>${esc(name)}</a>
+      <a class="brand" href="#top"><i class="logo-dot"></i><span>ADEEL</span> <em>DESIGN</em></a>
       <nav>
         ${works.length ? '<a href="#styles">Styles</a><a href="#work">Work</a>' : ''}
         ${p.about ? '<a href="#about">About</a>' : ''}
@@ -76,7 +79,7 @@ async function renderSite() {
         <div class="blob b1"></div><div class="blob b2"></div>
         <p class="eyebrow">Graphic Designer</p>
         <h1>${esc(p.tagline || name)}</h1>
-        ${p.tagline && p.name ? `<p class="lead">by ${esc(p.name)}</p>` : ''}
+        ${p.tagline ? `<p class="lead">by ${esc(p.name || BRAND)}</p>` : ''}
         <div class="btn-row">${hireBtn}${works.length ? '<a class="btn" href="#work">Explore work ↓</a>' : mailBtn}</div>
         ${works.length ? `<dl class="stats"><div><dt>${works.length}</dt><dd>designs</dd></div><div><dt>${allCats.length}</dt><dd>${allCats.length === 1 ? 'style' : 'styles'}</dd></div></dl>` : ''}
       </section>
@@ -112,7 +115,15 @@ async function renderSite() {
       </section>
     </main>
 
-    <footer class="footer"><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="#/admin" class="admin-link">Admin</a></footer>
+    <section class="devband">
+      <div>
+        <p class="eyebrow">Website developer</p>
+        <h2>Need a website like this?</h2>
+        <p class="muted">This site was designed and developed by <strong>${DEV}</strong>. Want one for your business or brand?</p>
+      </div>
+      ${devLink ? `<a class="btn btn-primary" href="${devLink}" target="_blank" rel="noopener">Get your website</a>` : ''}
+    </section>
+    <footer class="footer"><span>© ${new Date().getFullYear()} ${BRAND} · Developed by ${DEV}</span><a href="#/admin" class="admin-link">Admin</a></footer>
 
     <button class="picks-bar" id="picks-bar" hidden></button>
     <div class="sheet" id="sheet" hidden><div class="sheet-box"><div class="section-head"><h2>My picks</h2><button class="x" id="sheet-close" aria-label="Close">×</button></div><div id="sheet-list"></div><div class="btn-row" id="sheet-cta"></div></div></div>
