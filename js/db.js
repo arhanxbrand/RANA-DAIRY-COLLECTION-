@@ -45,7 +45,14 @@ async function gh(path, { method = 'GET', body, ms = 30000 } = {}) {
   if (res.status === 401) { setToken(''); throw new Error('Token galat ya expire ho gaya. Dobara login karo.'); }
   if (res.status === 403 || res.status === 404) {
     const j = await res.json().catch(() => ({}));
-    const err = new Error(res.status === 404 ? 'Repo ya file nahi mili, ya token ko is repo ki permission nahi hai.' : (j.message || 'GitHub ne mana kar diya (permission ya limit).'));
+    const denied = /not accessible by personal access token/i.test(j.message || '');
+    const err = new Error(
+      denied
+        ? 'Token ko likhne ki ijazat nahi. GitHub → Settings → Personal access tokens mein apna token kholo, Contents ko "Read and write" karo aur Update dabao.'
+        : res.status === 404
+          ? 'Repo ya file nahi mili, ya token ko is repo ki permission nahi hai.'
+          : (j.message || 'GitHub ne mana kar diya (permission ya limit).')
+    );
     err.status = res.status;
     throw err;
   }
