@@ -70,7 +70,9 @@ async function renderSite() {
   const driveAll = safeUrl(p.drive_all);
   const igUrl = p.instagram ? (/^https?:/.test(p.instagram) ? p.instagram : 'https://instagram.com/' + p.instagram.replace(/^@/, '')) : '';
   const img = (path, alt, w) => `<img loading="lazy" src="${esc(publicUrl(path))}" alt="${esc(alt)}" ${w?.width && w?.height ? `width="${w.width}" height="${w.height}"` : ''}>`;
-  const favCard = (w) => `<button class="card-big" data-id="${w.id}" aria-label="${esc(w.title)}">${img(w.thumb_path, w.title, w)}<span><strong>${esc(w.title)}</strong><small>${esc(w.category)}</small></span></button>`;
+  const ratio = (w) => (w?.width && w?.height ? `${w.width} / ${w.height}` : '4 / 3');
+  // same height for every card, width follows each design's own shape, so nothing is cropped
+  const favCard = (w) => `<button class="card-big" data-id="${w.id}" style="aspect-ratio:${ratio(w)}" aria-label="${esc(w.title)}">${img(w.thumb_path, w.title, w)}<span><strong>${esc(w.title)}</strong></span></button>`;
   // the strip loops forever, so make sure it has enough cards to loop smoothly
   const stripItems = favs.length ? Array.from({ length: Math.max(2, Math.ceil(6 / favs.length)) * 2 }, (_, i) => favs[i % favs.length]) : [];
 
@@ -105,7 +107,7 @@ async function renderSite() {
       <section class="section reveal" id="styles">
         <div class="section-head"><h2>Choose a style</h2></div>
         <p class="hint">Tap a style to see all its designs.</p>
-        <div class="cats">${cats.map((c, i) => { const cv = coverOf(c); return `<button class="cat ${i === 0 && cats.length % 2 === 1 ? 'wide' : ''}" data-cat="${esc(c)}">${img(cv.thumb_path, c, cv)}<span><small>${plural(works.filter((w) => w.category === c).length, 'design', 'designs')}</small><strong>${esc(c)}</strong><em>Explore →</em></span></button>`; }).join('')}</div>
+        <div class="cats">${cats.map((c, i) => { const cv = coverOf(c); return `<button class="cat" data-cat="${esc(c)}" style="--bg:url('${esc(publicUrl(cv.thumb_path))}')"><div class="cat-img">${img(cv.thumb_path, c, cv)}</div><span><small>${plural(works.filter((w) => w.category === c).length, 'design', 'designs')}</small><strong>${esc(c)}</strong><em>Explore →</em></span></button>`; }).join('')}</div>
       </section>` : `<section class="section empty"><h2>Portfolio coming soon</h2><p class="muted">New work will appear here shortly.</p></section>`}
 
       ${p.about ? `<section id="about" class="section about reveal"><div class="section-head"><h2>About me</h2></div><p>${esc(p.about).replace(/\n/g, '<br>')}</p></section>` : ''}

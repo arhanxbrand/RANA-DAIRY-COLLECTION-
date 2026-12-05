@@ -278,3 +278,24 @@ main { overflow-x: clip; } /* the glow blobs must never widen the page */
 .drive { text-align: center; padding: 2rem 1rem 0; display: grid; gap: .8rem; justify-items: center; }
 .picks-bar { z-index: 45; }
 .sub { font-size: 1.05rem; margin: .5rem 0 0; }
+
+/* ---------- show every design fully (no cropping) ---------- */
+.rail { gap: 12px; align-items: center; }
+.card-big { --h: clamp(120px, 32vw, 190px); width: auto; height: var(--h); max-width: 78vw; aspect-ratio: auto; border-radius: 14px; background: var(--bg2); }
+.card-big img { width: 100%; height: 100%; object-fit: contain; }
+.card-big span { padding: 1.6rem .6rem .5rem; }
+.card-big strong { font-size: .8rem; font-weight: 600; line-height: 1.2; }
+.card-big small { display: none; }
+.card-big:hover { transform: translateY(-3px); }
+
+.cat { aspect-ratio: auto; display: grid; grid-template-rows: auto auto; align-content: start; background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.cat.wide { grid-column: auto; aspect-ratio: auto; }
+.cat-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0d0d12; display: grid; place-items: center; }
+.cat-img::before { content: ''; position: absolute; inset: -24px; background: var(--bg) center / cover; filter: blur(22px) brightness(.5); }
+.cat .cat-img img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: none; transition: transform .5s; }
+.cat:hover .cat-img img { transform: scale(1.04); filter: none; }
+.cat > span { position: static; inset: auto; background: none; padding: .75rem 1rem 1rem; display: grid; gap: .1rem; }
+@media (min-width: 760px) { .cat.wide { grid-column: auto; } }
+.cat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cat:last-child:nth-child(odd) .cat-img { aspect-ratio: 16 / 9; }
+@media (min-width: 760px) { .cat:last-child:nth-child(odd) { grid-column: auto; } .cat:last-child:nth-child(odd) .cat-img { aspect-ratio: 4 / 3; } }
