@@ -20,9 +20,16 @@ function friendly(err) {
   return new Error(msg);
 }
 
+// Never wait forever on a slow or blocked network: fail with a clear message instead.
+function withTimeout(promise, ms, message) {
+  let t;
+  const timer = new Promise((_, reject) => { t = setTimeout(() => reject(new Error(message)), ms); });
+  return Promise.race([Promise.resolve(promise), timer]).finally(() => clearTimeout(t));
+}
+
 async function q(promise) {
   try {
-    const { data, error } = await promise;
+    const { data, error } = await withTimeout(promise, 20000, 'Server se jawab nahi aa raha (Supabase tak net nahi pahunch raha). Net badal kar ya thori der baad dobara try karo.');
     if (error) throw error;
     return data;
   } catch (e) {
@@ -33,12 +40,12 @@ async function q(promise) {
 export async function initClient() {
   if (sb) return sb;
   try {
-    const { createClient } = await import(SUPABASE_ESM);
+    const { createClient } = await withTimeout(import(SUPABASE_ESM), 20000, 'x');
     sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, {
       auth: { persistSession: true, autoRefreshToken: true },
     });
   } catch (e) {
-    throw new Error('Libraries load nahi hui. Internet check karke page reload karo.');
+    throw new Error('Website ki library (cdn.jsdelivr.net) load nahi hui. Aap ke net par woh site shayad block ya slow hai. Net badal kar dobara try karo.');
   }
   return sb;
 }

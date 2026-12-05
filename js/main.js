@@ -4,12 +4,16 @@ import { $, esc, waLink } from './ui.js';
 
 const app = document.getElementById('app');
 
+function fail(e) {
+  app.innerHTML = `<div class="splash"><div><p>${esc(e.message)}</p><button class="btn btn-primary" id="retry">Dobara try karo</button></div></div>`;
+  document.getElementById('retry').addEventListener('click', () => location.reload());
+}
+
 async function boot() {
   try {
     await initClient();
   } catch (e) {
-    app.innerHTML = `<div class="splash"><p>${esc(e.message)}</p></div>`;
-    return;
+    return fail(e);
   }
   window.addEventListener('hashchange', route);
   route();
@@ -33,8 +37,7 @@ async function renderSite() {
   try {
     [profile, works] = await Promise.all([getProfile(), getWorks()]);
   } catch (e) {
-    app.innerHTML = `<div class="splash"><p>${esc(e.message)}</p></div>`;
-    return;
+    return fail(e);
   }
   const p = profile || {};
   const name = p.name || 'Graphic Designer';
