@@ -2,6 +2,19 @@
   "profile": {},
   "works": [
     {
+      "id": "5b071bd0-a3d8-4f4a-bc46-9288547adf91",
+      "title": "Thy Hide this",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "image_path": "images/5b071bd0-a3d8-4f4a-bc46-9288547adf91.webp",
+      "thumb_path": "images/5b071bd0-a3d8-4f4a-bc46-9288547adf91-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 73878,
+      "created_at": "2026-12-05T10:06:53.279Z"
+    },
+    {
       "id": "afb1de3a-aa3f-4306-9517-ec6e5b2e2240",
       "title": "500 sold in 7 days",
       "category": "Thumbnail / Video",
