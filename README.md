@@ -3,6 +3,7 @@
 Dark, premium portfolio website on GitHub Pages. Visitors see your work and contact you on WhatsApp or email.
 You use a hidden Admin page (`/#/admin`) to add, edit or delete designs yourself. No code needed.
 
+- **Favorites** (★) run in a self-moving strip. Each style shows one **main design** (◉) on the homepage; tapping it opens all designs of that style with a **More explore** button to your Google Drive folder.
 - Clients can tap ♥ on designs they like and send their shortlist to you on WhatsApp. The page stays short: spotlight carousel, style cards, and "Show more" (9 at a time).
 - Upload many designs at once, each with its own title and category.
 - Plain HTML/CSS/JS, no build step, no database, no third-party server.

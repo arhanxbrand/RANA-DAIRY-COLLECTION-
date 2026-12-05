@@ -118,7 +118,7 @@ async function renderPanel() {
     const files = $('#files', host);
     $('#drop', host).addEventListener('click', (e) => { if (e.target !== files) files.click(); });
     files.addEventListener('change', () => {
-      for (const file of files.files) queue.push({ file, title: cleanName(file), category: CATEGORIES[0], featured: false, url: URL.createObjectURL(file) });
+      for (const file of files.files) queue.push({ file, title: cleanName(file), category: CATEGORIES[0], featured: false, cover: false, url: URL.createObjectURL(file) });
       files.value = '';
       drawQueue(host);
     });
@@ -145,6 +145,13 @@ async function renderPanel() {
           Object.assign(w, await updateWork(w.id, { featured: !w.featured }));
         } catch (ex) { toast(ex.message, 'err'); }
         draw();
+      } else if (btn.dataset.act === 'cover') {
+        btn.disabled = true;
+        try {
+          await updateWork(w.id, { cover: !w.cover });
+          ({ profile, works } = await getSite(true));
+        } catch (ex) { toast(ex.message, 'err'); }
+        draw();
       } else if (btn.dataset.act === 'edit') {
         editWork(w, () => draw());
       }
@@ -166,7 +173,8 @@ async function renderPanel() {
           <div class="q-fields">
             <input class="q-title" value="${esc(q.title)}" maxlength="80" placeholder="Title (e.g. Coffee shop logo)">
             <select class="q-cat">${CATEGORIES.map((c) => `<option ${c === q.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
-            <label class="check"><input type="checkbox" class="q-feat" ${q.featured ? 'checked' : ''}> Feature on top</label>
+            <label class="check"><input type="checkbox" class="q-feat" ${q.featured ? 'checked' : ''}> ★ Favorite (shows in the moving strip)</label>
+            <label class="check"><input type="checkbox" class="q-cover" ${q.cover ? 'checked' : ''}> ◉ Main design of this category</label>
           </div>
           <button class="x" data-rm="${i}" aria-label="Remove">×</button>
         </article>`).join('')}</div>
@@ -185,6 +193,7 @@ async function renderPanel() {
       if (e.target.classList.contains('q-title')) q.title = e.target.value;
       if (e.target.classList.contains('q-cat')) q.category = e.target.value;
       if (e.target.classList.contains('q-feat')) q.featured = e.target.checked;
+      if (e.target.classList.contains('q-cover')) q.cover = e.target.checked;
     });
     $('#qlist', box).addEventListener('click', (e) => {
       const rm = e.target.closest('[data-rm]');
@@ -216,7 +225,7 @@ async function renderPanel() {
     for (const q of [...queue]) {
       btn.textContent = `Uploading ${ok + 1} of ${total}… keep this page open`;
       try {
-        await uploadWork(q.file, { title: q.title.trim(), category: q.category, description: '', featured: q.featured });
+        await uploadWork(q.file, { title: q.title.trim(), category: q.category, description: '', featured: q.featured, cover: q.cover });
         URL.revokeObjectURL(q.url);
         queue = queue.filter((x) => x !== q);
         ok++;
@@ -234,9 +243,10 @@ async function renderPanel() {
   const workRow = (w) => `
     <article class="row">
       <img src="${esc(publicUrl(w.thumb_path))}" alt="" loading="lazy">
-      <div class="row-main"><strong>${esc(w.title)}</strong><small class="muted">${esc(w.category)}${w.featured ? ' · ★ featured' : ''} · ${fmtBytes(w.size_bytes || 0)}</small></div>
+      <div class="row-main"><strong>${esc(w.title)}</strong><small class="muted">${esc(w.category)}${w.featured ? ' · ★ favorite' : ''}${w.cover ? ' · ◉ main design' : ''} · ${fmtBytes(w.size_bytes || 0)}</small></div>
       <div class="row-actions">
-        <button class="btn sm" data-act="feat" data-id="${w.id}">${w.featured ? 'Unfeature' : 'Feature'}</button>
+        <button class="btn sm" data-act="feat" data-id="${w.id}">${w.featured ? '★ Unfavorite' : '☆ Favorite'}</button>
+        <button class="btn sm" data-act="cover" data-id="${w.id}">${w.cover ? '◉ Main' : '○ Make main'}</button>
         <button class="btn sm" data-act="edit" data-id="${w.id}">Edit</button>
         <button class="btn sm danger" data-act="del" data-id="${w.id}">Delete</button>
       </div>
@@ -284,6 +294,10 @@ async function renderPanel() {
             <label>Email<input name="email" type="email" value="${esc(p.email || '')}"></label>
           </div>
           <label>Instagram <small class="muted">(optional, username or link)</small><input name="instagram" value="${esc(p.instagram || '')}"></label>
+          <h3 class="sub">“More explore” links (Google Drive)</h3>
+          <p class="muted">Clients see a “More explore” button with these links. Make sure each Drive folder is shared as “Anyone with the link can view”.</p>
+          <label>All work folder <small class="muted">(used when a style has no link of its own)</small><input name="drive_all" type="url" inputmode="url" value="${esc(p.drive_all || '')}" placeholder="https://drive.google.com/..."></label>
+          ${[...new Set([...CATEGORIES, ...works.map((w) => w.category)])].map((c, i) => `<label>${esc(c)} folder <small class="muted">(optional)</small><input class="drive-cat" data-cat="${esc(c)}" type="url" inputmode="url" value="${esc(p.drive_cats?.[c] || '')}" placeholder="https://drive.google.com/..."></label>`).join('')}
           <p class="error" id="perr" hidden></p>
           <button class="btn btn-primary" type="submit">Save</button>
         </form>
@@ -296,7 +310,9 @@ async function renderPanel() {
       btn.disabled = true;
       $('#perr', host).hidden = true;
       try {
-        profile = await saveProfile({ name: v('name'), tagline: v('tagline'), about: v('about'), whatsapp: v('whatsapp'), email: v('email'), instagram: v('instagram') });
+        const drive_cats = {};
+        f.querySelectorAll('.drive-cat').forEach((i) => { if (i.value.trim()) drive_cats[i.dataset.cat] = i.value.trim(); });
+        profile = await saveProfile({ name: v('name'), tagline: v('tagline'), about: v('about'), whatsapp: v('whatsapp'), email: v('email'), instagram: v('instagram'), drive_all: v('drive_all'), drive_cats });
         toast('Profile saved. It appears on the website in 1-2 minutes.');
       } catch (ex) {
         const box = $('#perr', host);

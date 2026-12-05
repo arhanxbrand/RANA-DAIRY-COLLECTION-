@@ -160,6 +160,7 @@ export const updateWork = (id, values) =>
       const w = d.works.find((x) => x.id === id);
       if (!w) throw new Error('Design not found.');
       Object.assign(w, values);
+      if (values.cover === true) d.works.forEach((x) => { if (x.id !== w.id && x.category === w.category) x.cover = false; }); // one main design per category
       out = { ...w };
     }, 'Edit design');
     return out;
@@ -217,7 +218,7 @@ async function resize(img, maxSide, quality) {
   return { ...(await toBlob(canvas, quality)), width: w, height: h };
 }
 
-export async function uploadWork(file, { title, category, description, featured }) {
+export async function uploadWork(file, { title, category, description, featured, cover }) {
   if (!/^image\//.test(file.type)) throw new Error(`"${file.name}" is not an image file.`);
   const { img, url } = await loadImage(file);
   try {
@@ -225,7 +226,7 @@ export async function uploadWork(file, { title, category, description, featured 
     const thumb = await resize(img, 640, 0.8);
     const id = crypto.randomUUID();
     const work = {
-      id, title, category, description: description || null, featured: !!featured,
+      id, title, category, description: description || null, featured: !!featured, cover: !!cover,
       image_path: `images/${id}.${full.ext}`, thumb_path: `images/${id}-thumb.${thumb.ext}`,
       width: full.width, height: full.height, size_bytes: full.blob.size + thumb.blob.size,
       created_at: new Date().toISOString(),
@@ -234,7 +235,10 @@ export async function uploadWork(file, { title, category, description, featured 
       await putFile(work.image_path, full.blob);
       try {
         await putFile(work.thumb_path, thumb.blob);
-        await updateSite((d) => { d.works.unshift(work); }, `Add ${title}`);
+        await updateSite((d) => {
+          if (work.cover) d.works.forEach((x) => { if (x.category === work.category) x.cover = false; });
+          d.works.unshift(work);
+        }, `Add ${title}`);
       } catch (e) {
         await removeFile(work.image_path).catch(() => {});
         await removeFile(work.thumb_path).catch(() => {});
