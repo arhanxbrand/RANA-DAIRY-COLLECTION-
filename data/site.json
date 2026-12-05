@@ -1,4 +1,18 @@
 {
   "profile": {},
-  "works": []
+  "works": [
+    {
+      "id": "afb1de3a-aa3f-4306-9517-ec6e5b2e2240",
+      "title": "500 sold in 7 days",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "image_path": "images/afb1de3a-aa3f-4306-9517-ec6e5b2e2240.webp",
+      "thumb_path": "images/afb1de3a-aa3f-4306-9517-ec6e5b2e2240-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 220448,
+      "created_at": "2026-12-05T10:04:05.232Z"
+    }
+  ]
 }
