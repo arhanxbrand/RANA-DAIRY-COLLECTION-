@@ -2,6 +2,20 @@
   "profile": {},
   "works": [
     {
+      "id": "7500eed0-aee0-4c1f-8cab-2551944dde0c",
+      "title": "$10 IDEA",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/7500eed0-aee0-4c1f-8cab-2551944dde0c.webp",
+      "thumb_path": "images/7500eed0-aee0-4c1f-8cab-2551944dde0c-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 249402,
+      "created_at": "2026-12-06T05:55:50.490Z"
+    },
+    {
       "id": "cffb3ba2-8311-4673-aacc-7ec1a093dba3",
       "title": "$40k to +$40k",
       "category": "Thumbnail / Video",
