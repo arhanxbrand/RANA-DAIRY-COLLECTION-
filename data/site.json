@@ -2,6 +2,20 @@
   "profile": {},
   "works": [
     {
+      "id": "74de2111-6459-4cfe-9528-068c63e257e9",
+      "title": "10 Places That Don't Look Real",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/74de2111-6459-4cfe-9528-068c63e257e9.webp",
+      "thumb_path": "images/74de2111-6459-4cfe-9528-068c63e257e9-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 280552,
+      "created_at": "2026-12-06T05:44:29.355Z"
+    },
+    {
       "id": "5b81c600-4eea-4c09-8d2a-5ffb8d27df69",
       "title": "500$ per thumbnail designe for business channel",
       "category": "Thumbnail / Video",
