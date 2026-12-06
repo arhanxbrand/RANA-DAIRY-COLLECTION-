@@ -2,6 +2,174 @@
   "profile": {},
   "works": [
     {
+      "id": "d18201a7-8710-4123-bab0-532c2db1c989",
+      "title": "Time Traveler Caught on CCTV",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/d18201a7-8710-4123-bab0-532c2db1c989.webp",
+      "thumb_path": "images/d18201a7-8710-4123-bab0-532c2db1c989-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 290406,
+      "created_at": "2026-12-06T06:09:00.808Z"
+    },
+    {
+      "id": "4ea02fbd-5d90-4fd9-98bf-a57acc89aac2",
+      "title": "0 TO 100K",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/4ea02fbd-5d90-4fd9-98bf-a57acc89aac2.webp",
+      "thumb_path": "images/4ea02fbd-5d90-4fd9-98bf-a57acc89aac2-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 203754,
+      "created_at": "2026-12-06T06:07:14.327Z"
+    },
+    {
+      "id": "312a9c27-aeca-4740-8d05-e77c72f98325",
+      "title": "HE RAN BIG MISTAKE",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/312a9c27-aeca-4740-8d05-e77c72f98325.webp",
+      "thumb_path": "images/312a9c27-aeca-4740-8d05-e77c72f98325-thumb.webp",
+      "width": 1670,
+      "height": 941,
+      "size_bytes": 158090,
+      "created_at": "2026-12-06T06:06:13.413Z"
+    },
+    {
+      "id": "06a63367-0366-4dc7-bacd-bc0853d3a9d3",
+      "title": "Why Smart People Stay Broke",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": true,
+      "cover": true,
+      "image_path": "images/06a63367-0366-4dc7-bacd-bc0853d3a9d3.webp",
+      "thumb_path": "images/06a63367-0366-4dc7-bacd-bc0853d3a9d3-thumb.webp",
+      "width": 1670,
+      "height": 942,
+      "size_bytes": 163766,
+      "created_at": "2026-12-06T06:01:02.703Z"
+    },
+    {
+      "id": "777bcd4e-e545-4a0f-a271-7c447d53e279",
+      "title": "he is only 17",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/777bcd4e-e545-4a0f-a271-7c447d53e279.webp",
+      "thumb_path": "images/777bcd4e-e545-4a0f-a271-7c447d53e279-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 244784,
+      "created_at": "2026-12-06T05:59:32.503Z"
+    },
+    {
+      "id": "7500eed0-aee0-4c1f-8cab-2551944dde0c",
+      "title": "$10 IDEA",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/7500eed0-aee0-4c1f-8cab-2551944dde0c.webp",
+      "thumb_path": "images/7500eed0-aee0-4c1f-8cab-2551944dde0c-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 249402,
+      "created_at": "2026-12-06T05:55:50.490Z"
+    },
+    {
+      "id": "cffb3ba2-8311-4673-aacc-7ec1a093dba3",
+      "title": "$40k to +$40k",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/cffb3ba2-8311-4673-aacc-7ec1a093dba3.webp",
+      "thumb_path": "images/cffb3ba2-8311-4673-aacc-7ec1a093dba3-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 240134,
+      "created_at": "2026-12-06T05:50:49.861Z"
+    },
+    {
+      "id": "01934924-a6c9-4720-bd2c-3da0660ff130",
+      "title": "$1,000,000 From 1 Video",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/01934924-a6c9-4720-bd2c-3da0660ff130.webp",
+      "thumb_path": "images/01934924-a6c9-4720-bd2c-3da0660ff130-thumb.webp",
+      "width": 1536,
+      "height": 1024,
+      "size_bytes": 240876,
+      "created_at": "2026-12-06T05:49:46.178Z"
+    },
+    {
+      "id": "bd8b5f50-e5d3-48a8-9947-7eb213323f40",
+      "title": "think twice",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/bd8b5f50-e5d3-48a8-9947-7eb213323f40.webp",
+      "thumb_path": "images/bd8b5f50-e5d3-48a8-9947-7eb213323f40-thumb.webp",
+      "width": 1536,
+      "height": 1024,
+      "size_bytes": 447624,
+      "created_at": "2026-12-06T05:47:22.109Z"
+    },
+    {
+      "id": "4b03c8bd-cb53-4ab5-85f8-74c54333a0e4",
+      "title": "Realistic AI Ads",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/4b03c8bd-cb53-4ab5-85f8-74c54333a0e4.webp",
+      "thumb_path": "images/4b03c8bd-cb53-4ab5-85f8-74c54333a0e4-thumb.webp",
+      "width": 1669,
+      "height": 942,
+      "size_bytes": 277334,
+      "created_at": "2026-12-06T05:46:42.579Z"
+    },
+    {
+      "id": "74de2111-6459-4cfe-9528-068c63e257e9",
+      "title": "10 Places That Don't Look Real",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/74de2111-6459-4cfe-9528-068c63e257e9.webp",
+      "thumb_path": "images/74de2111-6459-4cfe-9528-068c63e257e9-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 280552,
+      "created_at": "2026-12-06T05:44:29.355Z"
+    },
+    {
+      "id": "5b81c600-4eea-4c09-8d2a-5ffb8d27df69",
+      "title": "500$ per thumbnail designe for business channel",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/5b81c600-4eea-4c09-8d2a-5ffb8d27df69.webp",
+      "thumb_path": "images/5b81c600-4eea-4c09-8d2a-5ffb8d27df69-thumb.webp",
+      "width": 1677,
+      "height": 938,
+      "size_bytes": 171618,
+      "created_at": "2026-12-06T05:43:21.503Z"
+    },
+    {
       "id": "5cd71484-f073-4436-a17e-bb48379b1715",
       "title": "P&l is laying",
       "category": "Thumbnail / Video",
@@ -12,7 +180,8 @@
       "width": 1672,
       "height": 941,
       "size_bytes": 150548,
-      "created_at": "2026-12-05T10:07:29.178Z"
+      "created_at": "2026-12-05T10:07:29.178Z",
+      "cover": false
     },
     {
       "id": "5b071bd0-a3d8-4f4a-bc46-9288547adf91",
@@ -25,7 +194,8 @@
       "width": 1672,
       "height": 941,
       "size_bytes": 73878,
-      "created_at": "2026-12-05T10:06:53.279Z"
+      "created_at": "2026-12-05T10:06:53.279Z",
+      "cover": false
     },
     {
       "id": "afb1de3a-aa3f-4306-9517-ec6e5b2e2240",
@@ -38,7 +208,8 @@
       "width": 1672,
       "height": 941,
       "size_bytes": 220448,
-      "created_at": "2026-12-05T10:04:05.232Z"
+      "created_at": "2026-12-05T10:04:05.232Z",
+      "cover": false
     }
   ]
 }
