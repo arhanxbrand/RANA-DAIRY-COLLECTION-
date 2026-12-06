@@ -2,6 +2,20 @@
   "profile": {},
   "works": [
     {
+      "id": "4b03c8bd-cb53-4ab5-85f8-74c54333a0e4",
+      "title": "Realistic AI Ads",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/4b03c8bd-cb53-4ab5-85f8-74c54333a0e4.webp",
+      "thumb_path": "images/4b03c8bd-cb53-4ab5-85f8-74c54333a0e4-thumb.webp",
+      "width": 1669,
+      "height": 942,
+      "size_bytes": 277334,
+      "created_at": "2026-12-06T05:46:42.579Z"
+    },
+    {
       "id": "74de2111-6459-4cfe-9528-068c63e257e9",
       "title": "10 Places That Don't Look Real",
       "category": "Thumbnail / Video",
