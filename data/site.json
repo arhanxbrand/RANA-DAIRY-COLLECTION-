@@ -2,6 +2,20 @@
   "profile": {},
   "works": [
     {
+      "id": "06a63367-0366-4dc7-bacd-bc0853d3a9d3",
+      "title": "Why Smart People Stay Broke",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": true,
+      "cover": true,
+      "image_path": "images/06a63367-0366-4dc7-bacd-bc0853d3a9d3.webp",
+      "thumb_path": "images/06a63367-0366-4dc7-bacd-bc0853d3a9d3-thumb.webp",
+      "width": 1670,
+      "height": 942,
+      "size_bytes": 163766,
+      "created_at": "2026-12-06T06:01:02.703Z"
+    },
+    {
       "id": "777bcd4e-e545-4a0f-a271-7c447d53e279",
       "title": "he is only 17",
       "category": "Thumbnail / Video",
@@ -124,7 +138,8 @@
       "width": 1672,
       "height": 941,
       "size_bytes": 150548,
-      "created_at": "2026-12-05T10:07:29.178Z"
+      "created_at": "2026-12-05T10:07:29.178Z",
+      "cover": false
     },
     {
       "id": "5b071bd0-a3d8-4f4a-bc46-9288547adf91",
@@ -137,7 +152,8 @@
       "width": 1672,
       "height": 941,
       "size_bytes": 73878,
-      "created_at": "2026-12-05T10:06:53.279Z"
+      "created_at": "2026-12-05T10:06:53.279Z",
+      "cover": false
     },
     {
       "id": "afb1de3a-aa3f-4306-9517-ec6e5b2e2240",
@@ -150,7 +166,8 @@
       "width": 1672,
       "height": 941,
       "size_bytes": 220448,
-      "created_at": "2026-12-05T10:04:05.232Z"
+      "created_at": "2026-12-05T10:04:05.232Z",
+      "cover": false
     }
   ]
 }
