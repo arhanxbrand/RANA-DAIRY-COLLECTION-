@@ -299,3 +299,11 @@ main { overflow-x: clip; } /* the glow blobs must never widen the page */
 .cat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .cat:last-child:nth-child(odd) .cat-img { aspect-ratio: 16 / 9; }
 @media (min-width: 760px) { .cat:last-child:nth-child(odd) { grid-column: auto; } .cat:last-child:nth-child(odd) .cat-img { aspect-ratio: 4 / 3; } }
+
+/* ---------- made for tall 4:5 posters ---------- */
+.card-big { --h: clamp(190px, 52vw, 270px); }
+.cat-img { aspect-ratio: 4 / 5; }
+.cat:last-child:nth-child(odd) { grid-column: auto; }
+.cat:last-child:nth-child(odd) .cat-img { aspect-ratio: 4 / 5; }
+.cat:only-child { grid-column: 1 / -1; width: min(340px, 100%); justify-self: center; }
+@media (min-width: 760px) { .cats { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } .cat:only-child { grid-column: auto; width: auto; justify-self: stretch; } }

@@ -72,6 +72,16 @@ async function renderPanel() {
   }
   let tab = 'designs';
   let queue = []; // files chosen but not uploaded yet: {file, title, category, featured, url}
+  const extraCats = []; // categories created in this session before their first upload
+  const allCats = () => [...new Set([...CATEGORIES, ...works.map((w) => w.category), ...extraCats])];
+  const catOptions = (sel) => `${allCats().map((c) => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('')}<option value="__new__">＋ New category…</option>`;
+  // Returns the chosen category, asking for a name when "New category" is picked. Empty = cancelled.
+  const pickCat = (value) => {
+    if (value !== '__new__') return value;
+    const name = (prompt('New category name (for example: Food Posters)') || '').trim().slice(0, 40);
+    if (name && !allCats().includes(name)) extraCats.push(name);
+    return name;
+  };
 
   const shell = () => {
     root.innerHTML = `
@@ -118,7 +128,7 @@ async function renderPanel() {
     const files = $('#files', host);
     $('#drop', host).addEventListener('click', (e) => { if (e.target !== files) files.click(); });
     files.addEventListener('change', () => {
-      for (const file of files.files) queue.push({ file, title: cleanName(file), category: CATEGORIES[0], featured: false, cover: false, url: URL.createObjectURL(file) });
+      for (const file of files.files) queue.push({ file, title: cleanName(file), category: allCats()[0], featured: false, cover: false, url: URL.createObjectURL(file) });
       files.value = '';
       drawQueue(host);
     });
@@ -165,14 +175,14 @@ async function renderPanel() {
       <div class="queue-head">
         <strong>${queue.length} ${queue.length === 1 ? 'design' : 'designs'} ready</strong>
         <label class="inline">Category for all
-          <select id="all-cat"><option value="">— choose —</option>${CATEGORIES.map((c) => `<option>${esc(c)}</option>`).join('')}</select></label>
+          <select id="all-cat"><option value="">— choose —</option>${catOptions('')}</select></label>
       </div>
       <div class="list" id="qlist">${queue.map((q, i) => `
         <article class="row q" data-i="${i}">
           <img src="${q.url}" alt="">
           <div class="q-fields">
             <input class="q-title" value="${esc(q.title)}" maxlength="80" placeholder="Title (e.g. Coffee shop logo)">
-            <select class="q-cat">${CATEGORIES.map((c) => `<option ${c === q.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+            <select class="q-cat">${catOptions(q.category)}</select>
             <label class="check"><input type="checkbox" class="q-feat" ${q.featured ? 'checked' : ''}> ★ Favorite (shows in the moving strip)</label>
             <label class="check"><input type="checkbox" class="q-cover" ${q.cover ? 'checked' : ''}> ◉ Main design of this category</label>
           </div>
@@ -182,8 +192,9 @@ async function renderPanel() {
       <div class="btn-row"><button class="btn btn-primary" id="go">Upload ${queue.length} ${queue.length === 1 ? 'design' : 'designs'}</button><button class="btn" id="clear">Clear list</button></div>`;
 
     $('#all-cat', box).addEventListener('change', (e) => {
-      if (!e.target.value) return;
-      queue.forEach((q) => { q.category = e.target.value; });
+      const c = pickCat(e.target.value);
+      if (!c) return drawQueue(host);
+      queue.forEach((q) => { q.category = c; });
       drawQueue(host);
     });
     $('#qlist', box).addEventListener('input', (e) => {
@@ -191,7 +202,11 @@ async function renderPanel() {
       if (!row) return;
       const q = queue[Number(row.dataset.i)];
       if (e.target.classList.contains('q-title')) q.title = e.target.value;
-      if (e.target.classList.contains('q-cat')) q.category = e.target.value;
+      if (e.target.classList.contains('q-cat')) {
+        const c = pickCat(e.target.value);
+        if (c) q.category = c;
+        if (e.target.value === '__new__') drawQueue(host);
+      }
       if (e.target.classList.contains('q-feat')) q.featured = e.target.checked;
       if (e.target.classList.contains('q-cover')) q.cover = e.target.checked;
     });
