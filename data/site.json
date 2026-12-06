@@ -2,6 +2,20 @@
   "profile": {},
   "works": [
     {
+      "id": "312a9c27-aeca-4740-8d05-e77c72f98325",
+      "title": "HE RAN BIG MISTAKE",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/312a9c27-aeca-4740-8d05-e77c72f98325.webp",
+      "thumb_path": "images/312a9c27-aeca-4740-8d05-e77c72f98325-thumb.webp",
+      "width": 1670,
+      "height": 941,
+      "size_bytes": 158090,
+      "created_at": "2026-12-06T06:06:13.413Z"
+    },
+    {
       "id": "06a63367-0366-4dc7-bacd-bc0853d3a9d3",
       "title": "Why Smart People Stay Broke",
       "category": "Thumbnail / Video",
