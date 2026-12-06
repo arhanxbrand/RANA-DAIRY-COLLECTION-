@@ -2,6 +2,20 @@
   "profile": {},
   "works": [
     {
+      "id": "5b81c600-4eea-4c09-8d2a-5ffb8d27df69",
+      "title": "500$ per thumbnail designe for business channel",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/5b81c600-4eea-4c09-8d2a-5ffb8d27df69.webp",
+      "thumb_path": "images/5b81c600-4eea-4c09-8d2a-5ffb8d27df69-thumb.webp",
+      "width": 1677,
+      "height": 938,
+      "size_bytes": 171618,
+      "created_at": "2026-12-06T05:43:21.503Z"
+    },
+    {
       "id": "5cd71484-f073-4436-a17e-bb48379b1715",
       "title": "P&l is laying",
       "category": "Thumbnail / Video",
