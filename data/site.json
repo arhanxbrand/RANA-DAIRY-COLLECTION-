@@ -2,6 +2,20 @@
   "profile": {},
   "works": [
     {
+      "id": "4ea02fbd-5d90-4fd9-98bf-a57acc89aac2",
+      "title": "0 TO 100K",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/4ea02fbd-5d90-4fd9-98bf-a57acc89aac2.webp",
+      "thumb_path": "images/4ea02fbd-5d90-4fd9-98bf-a57acc89aac2-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 203754,
+      "created_at": "2026-12-06T06:07:14.327Z"
+    },
+    {
       "id": "312a9c27-aeca-4740-8d05-e77c72f98325",
       "title": "HE RAN BIG MISTAKE",
       "category": "Thumbnail / Video",
