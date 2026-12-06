@@ -2,6 +2,20 @@
   "profile": {},
   "works": [
     {
+      "id": "01934924-a6c9-4720-bd2c-3da0660ff130",
+      "title": "$1,000,000 From 1 Video",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/01934924-a6c9-4720-bd2c-3da0660ff130.webp",
+      "thumb_path": "images/01934924-a6c9-4720-bd2c-3da0660ff130-thumb.webp",
+      "width": 1536,
+      "height": 1024,
+      "size_bytes": 240876,
+      "created_at": "2026-12-06T05:49:46.178Z"
+    },
+    {
       "id": "55bfc518-a5c3-4436-95d1-7ce659e4cd08",
       "title": "Created With Digital Products",
       "category": "Logo / Branding",
