@@ -32,6 +32,7 @@ async function gh(path, { method = 'GET', body, ms = 30000 } = {}) {
     res = await withTimeout(
       fetch(`${API}${path}`, {
         method,
+        cache: 'no-store', // never reuse an old answer: a stale file version causes "does not match" errors
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
         body: body ? JSON.stringify(body) : undefined,
       }),
@@ -134,7 +135,7 @@ let chain = Promise.resolve();
 const serial = (fn) => { const run = chain.then(fn, fn); chain = run.catch(() => {}); return run; };
 
 async function updateSite(mutator, message, attempt = 0) {
-  const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(BRANCH)}`);
+  const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(BRANCH)}&_=${Date.now()}`);
   const data = normalize(JSON.parse(b64ToUtf8(f.content)));
   const next = mutator(data) || data;
   try {
@@ -145,7 +146,10 @@ async function updateSite(mutator, message, attempt = 0) {
     cache = { ...next, sha: r.content.sha };
     return next;
   } catch (e) {
-    if ((e.status === 409 || e.status === 422) && attempt < 2) return updateSite(mutator, message, attempt + 1);
+    if ((e.status === 409 || e.status === 422) && attempt < 4) {
+      await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); // let GitHub settle, then read the newest version again
+      return updateSite(mutator, message, attempt + 1);
+    }
     throw e;
   }
 }
