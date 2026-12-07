@@ -61,7 +61,7 @@ async function renderSite() {
   };
   const coverOf = (c) => inCat(c)[0];
   const driveFor = (c) => safeUrl(p.drive_cats?.[c]) || safeUrl(p.drive_all);
-  const favs = works.filter((w) => w.featured).slice(0, 12);
+  const favs = works.filter((w) => w.featured).slice(0, 20);
 
   const hire = waLink(p.whatsapp, 'Hi! I saw your portfolio and I would like to hire you for a design.');
   const devLink = waLink(p.whatsapp, `Hi ${DEV}, I saw your portfolio website and I would like a website for my business.`);
@@ -74,7 +74,8 @@ async function renderSite() {
   // same height for every card, width follows each design's own shape, so nothing is cropped
   const favCard = (w) => `<button class="card-big" data-id="${w.id}" style="aspect-ratio:${ratio(w)}" aria-label="${esc(w.title)}">${img(w.thumb_path, w.title, w)}<span><strong>${esc(w.title)}</strong></span></button>`;
   // the strip loops forever, so make sure it has enough cards to loop smoothly
-  const stripItems = favs.length ? Array.from({ length: Math.max(2, Math.ceil(6 / favs.length)) * 2 }, (_, i) => favs[i % favs.length]) : [];
+  const reps = favs.length ? 2 * Math.max(1, Math.ceil(6 / favs.length)) : 0; // even number of full copies, so the loop is seamless
+  const stripItems = Array.from({ length: favs.length * reps }, (_, i) => favs[i % favs.length]);
 
   app.innerHTML = `
     <header class="nav">
