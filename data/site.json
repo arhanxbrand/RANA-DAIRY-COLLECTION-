@@ -619,7 +619,7 @@
       "title": "think twice",
       "category": "Thumbnail / Video",
       "description": null,
-      "featured": false,
+      "featured": true,
       "cover": false,
       "image_path": "images/bd8b5f50-e5d3-48a8-9947-7eb213323f40.webp",
       "thumb_path": "images/bd8b5f50-e5d3-48a8-9947-7eb213323f40-thumb.webp",
