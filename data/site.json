@@ -577,7 +577,7 @@
       "title": "$10 IDEA",
       "category": "Thumbnail / Video",
       "description": null,
-      "featured": false,
+      "featured": true,
       "cover": false,
       "image_path": "images/7500eed0-aee0-4c1f-8cab-2551944dde0c.webp",
       "thumb_path": "images/7500eed0-aee0-4c1f-8cab-2551944dde0c-thumb.webp",
