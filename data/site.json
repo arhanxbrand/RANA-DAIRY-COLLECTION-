@@ -13,6 +13,20 @@
   },
   "works": [
     {
+      "id": "74b5fd10-d212-4c7f-bd40-17a9bc791cd7",
+      "title": "file 0000000098fc82088713b5a5f4ed69ff",
+      "category": "Social Media",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/74b5fd10-d212-4c7f-bd40-17a9bc791cd7.webp",
+      "thumb_path": "images/74b5fd10-d212-4c7f-bd40-17a9bc791cd7-thumb.webp",
+      "width": 1122,
+      "height": 1402,
+      "size_bytes": 191912,
+      "created_at": "2026-12-07T16:29:08.466Z"
+    },
+    {
       "id": "ba26dcff-c345-4fc2-a935-e878e585c9f8",
       "title": "file 0000000015348208af3bcc0b22c5d4c5",
       "category": "Social Media",
