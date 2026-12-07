@@ -13,6 +13,48 @@
   },
   "works": [
     {
+      "id": "fe8af314-c784-4820-a452-c37565aa5832",
+      "title": "file 00000000d39c82119a71417161db8cf0",
+      "category": "Social Media",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/fe8af314-c784-4820-a452-c37565aa5832.webp",
+      "thumb_path": "images/fe8af314-c784-4820-a452-c37565aa5832-thumb.webp",
+      "width": 1122,
+      "height": 1402,
+      "size_bytes": 81918,
+      "created_at": "2026-12-07T16:18:37.565Z"
+    },
+    {
+      "id": "31081c13-f573-437a-8a29-e3e973dc1d13",
+      "title": "file 0000000008648211ac843108369ce458",
+      "category": "Social Media",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/31081c13-f573-437a-8a29-e3e973dc1d13.webp",
+      "thumb_path": "images/31081c13-f573-437a-8a29-e3e973dc1d13-thumb.webp",
+      "width": 1122,
+      "height": 1402,
+      "size_bytes": 128446,
+      "created_at": "2026-12-07T16:17:41.020Z"
+    },
+    {
+      "id": "7362acf7-59dd-46bf-adb9-97fedd8310e7",
+      "title": "file 00000000f5b08211aac7d719a518d5ae",
+      "category": "Social Media",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/7362acf7-59dd-46bf-adb9-97fedd8310e7.webp",
+      "thumb_path": "images/7362acf7-59dd-46bf-adb9-97fedd8310e7-thumb.webp",
+      "width": 1122,
+      "height": 1402,
+      "size_bytes": 164448,
+      "created_at": "2026-12-07T16:16:51.059Z"
+    },
+    {
       "id": "0d2bca9c-cad7-47ee-907e-27084fab73f6",
       "title": "file 00000000224c8208bc7012130ece9ea7",
       "category": "Logo / Branding",
