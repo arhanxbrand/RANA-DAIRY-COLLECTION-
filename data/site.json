@@ -13,6 +13,20 @@
   },
   "works": [
     {
+      "id": "7362acf7-59dd-46bf-adb9-97fedd8310e7",
+      "title": "file 00000000f5b08211aac7d719a518d5ae",
+      "category": "Social Media",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/7362acf7-59dd-46bf-adb9-97fedd8310e7.webp",
+      "thumb_path": "images/7362acf7-59dd-46bf-adb9-97fedd8310e7-thumb.webp",
+      "width": 1122,
+      "height": 1402,
+      "size_bytes": 164448,
+      "created_at": "2026-12-07T16:16:51.059Z"
+    },
+    {
       "id": "0d2bca9c-cad7-47ee-907e-27084fab73f6",
       "title": "file 00000000224c8208bc7012130ece9ea7",
       "category": "Logo / Branding",
