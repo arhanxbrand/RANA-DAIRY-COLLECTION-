@@ -214,7 +214,7 @@
       "category": "Logo / Branding",
       "description": null,
       "featured": false,
-      "cover": false,
+      "cover": true,
       "image_path": "images/0d2bca9c-cad7-47ee-907e-27084fab73f6.webp",
       "thumb_path": "images/0d2bca9c-cad7-47ee-907e-27084fab73f6-thumb.webp",
       "width": 1672,
