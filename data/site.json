@@ -13,6 +13,20 @@
   },
   "works": [
     {
+      "id": "47c96bb6-98e1-4322-a216-c7ffc1c16be9",
+      "title": "file 00000000a4888211ac6990f36d8e2c6d",
+      "category": "Logo / Branding",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/47c96bb6-98e1-4322-a216-c7ffc1c16be9.webp",
+      "thumb_path": "images/47c96bb6-98e1-4322-a216-c7ffc1c16be9-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 230122,
+      "created_at": "2026-12-07T16:09:58.956Z"
+    },
+    {
       "id": "34bfbc0d-8abe-40bb-8d9e-422141526b8a",
       "title": "file 000000000d1c8246bdb63b635a8b042c",
       "category": "Logo / Branding",
