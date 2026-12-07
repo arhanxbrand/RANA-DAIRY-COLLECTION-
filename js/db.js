@@ -103,7 +103,7 @@ export async function login(token) {
     throw e;
   }
 }
-export async function logout() { setToken(''); adminMode = false; cache = null; }
+export async function logout() { setToken(''); adminMode = false; cache = null; known = null; }
 
 // ---------- reads ------------------------------------------------------------
 export async function getSite(fresh = false) {
@@ -111,6 +111,7 @@ export async function getSite(fresh = false) {
     adminMode = true;
     const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(BRANCH)}`);
     cache = { ...normalize(JSON.parse(b64ToUtf8(f.content))), sha: f.sha };
+    known = { sha: f.sha, data: normalize(JSON.parse(b64ToUtf8(f.content))) };
     return cache;
   }
   adminMode = false;
@@ -134,20 +135,37 @@ export function publicUrl(path) {
 let chain = Promise.resolve();
 const serial = (fn) => { const run = chain.then(fn, fn); chain = run.catch(() => {}); return run; };
 
+// Last known copy of data/site.json (from our own last save). GitHub's read replicas can lag a few seconds
+// behind a save, so right after saving we trust our own copy instead of re-reading an old one.
+let known = null;
+
+async function readSite(pinned) {
+  let ref = BRANCH;
+  if (pinned) { // ask for the newest commit first, then read the file exactly at that commit
+    const r = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}?_=${Date.now()}`);
+    ref = r.object.sha;
+  }
+  const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(ref)}&_=${Date.now()}`);
+  known = { sha: f.sha, data: normalize(JSON.parse(b64ToUtf8(f.content))) };
+  return known;
+}
+
 async function updateSite(mutator, message, attempt = 0) {
-  const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(BRANCH)}&_=${Date.now()}`);
-  const data = normalize(JSON.parse(b64ToUtf8(f.content)));
+  const cur = known && attempt === 0 ? known : await readSite(attempt > 0);
+  const data = JSON.parse(JSON.stringify(cur.data));
   const next = mutator(data) || data;
   try {
     const r = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}`, {
       method: 'PUT',
-      body: { message, branch: BRANCH, sha: f.sha, content: utf8ToB64(JSON.stringify(next, null, 2) + '\n') },
+      body: { message, branch: BRANCH, sha: cur.sha, content: utf8ToB64(JSON.stringify(next, null, 2) + '\n') },
     });
+    known = { sha: r.content.sha, data: next };
     cache = { ...next, sha: r.content.sha };
     return next;
   } catch (e) {
+    known = null;
     if ((e.status === 409 || e.status === 422) && attempt < 4) {
-      await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); // let GitHub settle, then read the newest version again
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
       return updateSite(mutator, message, attempt + 1);
     }
     throw e;
