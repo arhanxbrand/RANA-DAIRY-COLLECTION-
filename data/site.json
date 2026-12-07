@@ -591,7 +591,7 @@
       "title": "$40k to +$40k",
       "category": "Thumbnail / Video",
       "description": null,
-      "featured": false,
+      "featured": true,
       "cover": false,
       "image_path": "images/cffb3ba2-8311-4673-aacc-7ec1a093dba3.webp",
       "thumb_path": "images/cffb3ba2-8311-4673-aacc-7ec1a093dba3-thumb.webp",
