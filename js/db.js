@@ -109,9 +109,8 @@ export async function logout() { setToken(''); adminMode = false; cache = null; 
 export async function getSite(fresh = false) {
   if (fresh) {
     adminMode = true;
-    const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(BRANCH)}`);
-    cache = { ...normalize(JSON.parse(b64ToUtf8(f.content))), sha: f.sha };
-    known = { sha: f.sha, data: normalize(JSON.parse(b64ToUtf8(f.content))) };
+    const k = known && Date.now() - knownAt < 20000 ? known : await readSite(true); // just saved: our own copy is newer than GitHub's lagging reads
+    cache = { ...k.data, sha: k.sha };
     return cache;
   }
   adminMode = false;
@@ -138,6 +137,7 @@ const serial = (fn) => { const run = chain.then(fn, fn); chain = run.catch(() =>
 // Last known copy of data/site.json (from our own last save). GitHub's read replicas can lag a few seconds
 // behind a save, so right after saving we trust our own copy instead of re-reading an old one.
 let known = null;
+let knownAt = 0;
 
 async function readSite(pinned) {
   let ref = BRANCH;
@@ -147,6 +147,7 @@ async function readSite(pinned) {
   }
   const f = await gh(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(ref)}&_=${Date.now()}`);
   known = { sha: f.sha, data: normalize(JSON.parse(b64ToUtf8(f.content))) };
+  knownAt = 0;
   return known;
 }
 
@@ -160,13 +161,17 @@ async function updateSite(mutator, message, attempt = 0) {
       body: { message, branch: BRANCH, sha: cur.sha, content: utf8ToB64(JSON.stringify(next, null, 2) + '\n') },
     });
     known = { sha: r.content.sha, data: next };
+    knownAt = Date.now();
     cache = { ...next, sha: r.content.sha };
     return next;
   } catch (e) {
     known = null;
-    if ((e.status === 409 || e.status === 422) && attempt < 4) {
-      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
-      return updateSite(mutator, message, attempt + 1);
+    if (e.status === 409 || e.status === 422) {
+      if (attempt < 7) {
+        await new Promise((r) => setTimeout(r, Math.min(4000, 700 * (attempt + 1)) + Math.random() * 500));
+        return updateSite(mutator, message, attempt + 1);
+      }
+      throw new Error('Two saves happened at the same time (for example from another tab or device). Please wait a few seconds and try again.');
     }
     throw e;
   }
