@@ -177,8 +177,9 @@ async function updateSite(mutator, message, attempt = 0) {
   }
 }
 
+// the profile photo is changed only by its own buttons, so a normal "Save" never drops it
 export const saveProfile = (values) =>
-  serial(async () => (await updateSite((d) => { d.profile = { ...values }; }, 'Update profile')).profile);
+  serial(async () => (await updateSite((d) => { d.profile = { ...values, ...(d.profile.photo ? { photo: d.profile.photo } : {}) }; }, 'Update profile')).profile);
 
 export const updateWork = (id, values) =>
   serial(async () => {
@@ -277,3 +278,34 @@ export async function uploadWork(file, { title, category, description, featured,
     URL.revokeObjectURL(url);
   }
 }
+
+// ---------- profile photo (shown big at the top of the website) --------------
+export async function setProfilePhoto(file) {
+  if (!/^image\//.test(file.type)) throw new Error(`"${file.name}" is not an image file.`);
+  const { img, url } = await loadImage(file);
+  try {
+    const pic = await resize(img, 1100, 0.86);
+    const path = `images/profile-${Date.now()}.${pic.ext}`;
+    return await serial(async () => {
+      await putFile(path, pic.blob);
+      let old = '';
+      try {
+        await updateSite((d) => { old = d.profile.photo || ''; d.profile = { ...d.profile, photo: path }; }, 'Update profile photo');
+      } catch (e) {
+        await removeFile(path).catch(() => {});
+        throw e;
+      }
+      if (old && old !== path) await removeFile(old).catch(() => {});
+      return path;
+    });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export const removeProfilePhoto = () =>
+  serial(async () => {
+    let old = '';
+    await updateSite((d) => { old = d.profile.photo || ''; const { photo, ...rest } = d.profile; d.profile = rest; }, 'Remove profile photo');
+    if (old) await removeFile(old).catch(() => {});
+  });

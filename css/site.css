@@ -169,3 +169,9 @@ html, body { overflow-x: clip; max-width: 100%; }
 .drive { text-align: center; padding: 2rem 1rem 0; display: grid; gap: .8rem; justify-items: center; }
 .picks-bar { z-index: 45; }
 .sub { font-size: 1.05rem; margin: .5rem 0 0; }
+
+/* admin: profile photo */
+.photo-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.photo-prev { width: 120px; height: 150px; border-radius: 14px; border: 1px dashed var(--line); background: var(--bg); display: grid; place-items: center; overflow: hidden; text-align: center; font-size: .8rem; }
+.photo-prev img { width: 100%; height: 100%; object-fit: cover; }
+.photo-btns { display: grid; gap: .5rem; justify-items: start; }
