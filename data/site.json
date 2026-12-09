@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "1890dfae-8344-4222-ae98-e56b82a33fc0",
+      "title": "file 0000000084408208b5dcf80a9e66ca85",
+      "category": "Documentary Thumbnails",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/1890dfae-8344-4222-ae98-e56b82a33fc0.webp",
+      "thumb_path": "images/1890dfae-8344-4222-ae98-e56b82a33fc0-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 263910,
+      "created_at": "2026-12-09T16:37:00.552Z"
+    },
+    {
       "id": "f60c5bb1-e992-472c-a6a1-bc1971da4f5c",
       "title": "Kadak Brand Identity",
       "category": "Social Media",
