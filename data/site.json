@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "7c684d84-68c7-4d4c-88c9-ced58d6623a1",
+      "title": "the dark reality documentary thumbnail",
+      "category": "Documentary Thumbnails",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/7c684d84-68c7-4d4c-88c9-ced58d6623a1.webp",
+      "thumb_path": "images/7c684d84-68c7-4d4c-88c9-ced58d6623a1-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 374900,
+      "created_at": "2026-12-10T10:13:52.032Z"
+    },
+    {
       "id": "47796493-1559-497a-b5db-0fc6a9a6f2e9",
       "title": "Motivational Thumbnail desgin",
       "category": "Thumbnail / Video",
