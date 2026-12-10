@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "53398490-e287-491e-a7cc-86841054bca6",
+      "title": "they never left thumbnail design2",
+      "category": "Documentary Thumbnails",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/53398490-e287-491e-a7cc-86841054bca6.webp",
+      "thumb_path": "images/53398490-e287-491e-a7cc-86841054bca6-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 110820,
+      "created_at": "2026-12-10T10:15:24.027Z"
+    },
+    {
       "id": "210e986e-4091-43c4-a482-759e1615b177",
       "title": "someone is watching thumbnail design",
       "category": "Documentary Thumbnails",
