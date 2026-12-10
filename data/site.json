@@ -10,20 +10,25 @@
     "availability": "Freelance projects",
     "stats": [
       {
-        "v": "67+",
+        "v": "71+",
         "l": "Desgins"
       },
       {
-        "v": "8+",
+        "v": "4+",
         "l": "58"
       }
     ],
     "services": [],
-    "tools": [],
-    "instagram": null,
-    "behance": null,
-    "facebook": null,
-    "tiktok": null,
+    "tools": [
+      "Photoshop",
+      "Photopea",
+      "Canva",
+      "Adob IIIustrator"
+    ],
+    "instagram": "https://www.instagram.com/adiiw_creative?avpt=MXY1MDlueGs4d2dodQ==",
+    "behance": "https://www.behance.net/arhanxbrand",
+    "facebook": "https://www.facebook.com/profile.php?id=61590401507751",
+    "tiktok": "tiktok.com/@adiiw218",
     "drive_all": null,
     "drive_cats": {
       "Thumbnail / Video": "https://drive.google.com/drive/folders/1_yYKy-_T4ftZfydJ4-EhtET-Aqsyl2ar"
