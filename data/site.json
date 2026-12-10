@@ -37,6 +37,20 @@
   },
   "works": [
     {
+      "id": "783f62e9-b5be-4186-9621-8cee20b744af",
+      "title": "DOOM IS TONY STARK VERINT",
+      "category": "MOVIES EXPLAINED THUMBNAILS",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/783f62e9-b5be-4186-9621-8cee20b744af.webp",
+      "thumb_path": "images/783f62e9-b5be-4186-9621-8cee20b744af-thumb.webp",
+      "width": 736,
+      "height": 414,
+      "size_bytes": 73028,
+      "created_at": "2026-12-10T10:42:15.525Z"
+    },
+    {
       "id": "3b046e07-a1fa-4c2a-a6cf-20936b53e800",
       "title": "DOOM VS THONS",
       "category": "MOVIES EXPLAINED THUMBNAILS",
