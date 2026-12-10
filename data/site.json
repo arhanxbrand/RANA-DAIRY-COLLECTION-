@@ -37,6 +37,20 @@
   },
   "works": [
     {
+      "id": "3b046e07-a1fa-4c2a-a6cf-20936b53e800",
+      "title": "DOOM VS THONS",
+      "category": "MOVIES EXPLAINED THUMBNAILS",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/3b046e07-a1fa-4c2a-a6cf-20936b53e800.webp",
+      "thumb_path": "images/3b046e07-a1fa-4c2a-a6cf-20936b53e800-thumb.webp",
+      "width": 720,
+      "height": 404,
+      "size_bytes": 143698,
+      "created_at": "2026-12-10T10:42:07.395Z"
+    },
+    {
       "id": "46bf3260-37b9-48ee-9a97-bbfe63c8924b",
       "title": "HE IS LOKI",
       "category": "MOVIES EXPLAINED THUMBNAILS",
