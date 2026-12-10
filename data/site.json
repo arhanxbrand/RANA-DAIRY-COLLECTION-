@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "433b28aa-6539-4d4d-ac6f-c37acbde70cd",
+      "title": "The Prince Of Forgiveness",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/433b28aa-6539-4d4d-ac6f-c37acbde70cd.webp",
+      "thumb_path": "images/433b28aa-6539-4d4d-ac6f-c37acbde70cd-thumb.webp",
+      "width": 1520,
+      "height": 1035,
+      "size_bytes": 322664,
+      "created_at": "2026-12-10T09:51:08.653Z"
+    },
+    {
       "id": "1890dfae-8344-4222-ae98-e56b82a33fc0",
       "title": "file 0000000084408208b5dcf80a9e66ca85",
       "category": "Documentary Thumbnails",
