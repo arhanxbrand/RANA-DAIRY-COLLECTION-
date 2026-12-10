@@ -37,6 +37,20 @@
   },
   "works": [
     {
+      "id": "c16781dd-8181-4378-aeae-57c0abb1948e",
+      "title": "TONY STARK TO DOOM STORY",
+      "category": "MOVIES EXPLAINED THUMBNAILS",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/c16781dd-8181-4378-aeae-57c0abb1948e.webp",
+      "thumb_path": "images/c16781dd-8181-4378-aeae-57c0abb1948e-thumb.webp",
+      "width": 736,
+      "height": 414,
+      "size_bytes": 79412,
+      "created_at": "2026-12-10T10:42:32.682Z"
+    },
+    {
       "id": "a5ce0aa1-0622-4130-afe2-5a155a03a054",
       "title": "AVENGERS DOOMSDAY THUMBNAIL DESGIN",
       "category": "MOVIES EXPLAINED THUMBNAILS",
