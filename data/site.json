@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "ba5a65c5-8cf8-46da-ad72-4f2eb5625845",
+      "title": "Master Mind Thumbnail desgin",
+      "category": "Documentary Thumbnails",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/ba5a65c5-8cf8-46da-ad72-4f2eb5625845.webp",
+      "thumb_path": "images/ba5a65c5-8cf8-46da-ad72-4f2eb5625845-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 212494,
+      "created_at": "2026-12-10T10:06:10.394Z"
+    },
+    {
       "id": "3124308c-9518-45d7-88e4-2b5f1745f126",
       "title": "The mythos beast Thumbnail desgin",
       "category": "Thumbnail / Video",
