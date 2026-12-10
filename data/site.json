@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "38e55e65-a903-4efa-ba1d-7f48ad0dd0d5",
+      "title": "Psychology Thumbnail design",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/38e55e65-a903-4efa-ba1d-7f48ad0dd0d5.webp",
+      "thumb_path": "images/38e55e65-a903-4efa-ba1d-7f48ad0dd0d5-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 274506,
+      "created_at": "2026-12-10T10:02:29.534Z"
+    },
+    {
       "id": "c8dfcb07-d459-4c60-a294-806618023990",
       "title": "Shuwarma poster design add",
       "category": "Social Media",
