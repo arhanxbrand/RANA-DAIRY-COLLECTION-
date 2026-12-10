@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "69bf151f-1735-4994-99af-90853abc104e",
+      "title": "Project Desgin for client",
+      "category": "Documentary Thumbnails",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/69bf151f-1735-4994-99af-90853abc104e.webp",
+      "thumb_path": "images/69bf151f-1735-4994-99af-90853abc104e-thumb.webp",
+      "width": 1670,
+      "height": 942,
+      "size_bytes": 177034,
+      "created_at": "2026-12-10T10:14:20.213Z"
+    },
+    {
       "id": "99f3d3fb-4c42-4d57-9bed-1bd640011414",
       "title": "over thinking thumbnail design",
       "category": "Documentary Thumbnails",
