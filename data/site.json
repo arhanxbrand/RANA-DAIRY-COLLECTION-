@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "68e42bd9-d2f9-464a-aafc-7608ebb9913a",
+      "title": "Aurelle Perfume Add",
+      "category": "Social Media",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/68e42bd9-d2f9-464a-aafc-7608ebb9913a.webp",
+      "thumb_path": "images/68e42bd9-d2f9-464a-aafc-7608ebb9913a-thumb.webp",
+      "width": 1122,
+      "height": 1402,
+      "size_bytes": 178788,
+      "created_at": "2026-12-10T09:53:52.370Z"
+    },
+    {
       "id": "3be05d83-8d7f-43a9-b472-9422a49cd63b",
       "title": "Velora Perfume Add",
       "category": "Social Media",
