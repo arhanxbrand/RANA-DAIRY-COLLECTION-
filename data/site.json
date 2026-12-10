@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "45d2cd2d-a306-4eff-b586-90ceda377f73",
+      "title": "no skills required thumbnail design",
+      "category": "Documentary Thumbnails",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/45d2cd2d-a306-4eff-b586-90ceda377f73.webp",
+      "thumb_path": "images/45d2cd2d-a306-4eff-b586-90ceda377f73-thumb.webp",
+      "width": 1671,
+      "height": 941,
+      "size_bytes": 200080,
+      "created_at": "2026-12-10T10:14:29.905Z"
+    },
+    {
       "id": "69bf151f-1735-4994-99af-90853abc104e",
       "title": "Project Desgin for client",
       "category": "Documentary Thumbnails",
