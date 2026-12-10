@@ -102,20 +102,6 @@
       "created_at": "2026-12-07T16:29:08.466Z"
     },
     {
-      "id": "ba26dcff-c345-4fc2-a935-e878e585c9f8",
-      "title": "Stacked Different Burger",
-      "category": "Social Media",
-      "description": null,
-      "featured": true,
-      "cover": true,
-      "image_path": "images/ba26dcff-c345-4fc2-a935-e878e585c9f8.webp",
-      "thumb_path": "images/ba26dcff-c345-4fc2-a935-e878e585c9f8-thumb.webp",
-      "width": 1122,
-      "height": 1402,
-      "size_bytes": 220048,
-      "created_at": "2026-12-07T16:28:10.530Z"
-    },
-    {
       "id": "ffef9443-6e4c-4dd8-98e7-b56524bae51e",
       "title": "Quiet Luxury Jewellery",
       "category": "Social Media",
