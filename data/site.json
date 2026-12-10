@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "47796493-1559-497a-b5db-0fc6a9a6f2e9",
+      "title": "Motivational Thumbnail desgin",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/47796493-1559-497a-b5db-0fc6a9a6f2e9.webp",
+      "thumb_path": "images/47796493-1559-497a-b5db-0fc6a9a6f2e9-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 73786,
+      "created_at": "2026-12-10T10:07:13.390Z"
+    },
+    {
       "id": "ba5a65c5-8cf8-46da-ad72-4f2eb5625845",
       "title": "Master Mind Thumbnail desgin",
       "category": "Documentary Thumbnails",
