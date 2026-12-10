@@ -32,6 +32,20 @@
   },
   "works": [
     {
+      "id": "cfeede27-4ee5-4381-94a9-cb42101e5736",
+      "title": "Control anyone",
+      "category": "Thumbnail / Video",
+      "description": null,
+      "featured": false,
+      "cover": false,
+      "image_path": "images/cfeede27-4ee5-4381-94a9-cb42101e5736.webp",
+      "thumb_path": "images/cfeede27-4ee5-4381-94a9-cb42101e5736-thumb.webp",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 107336,
+      "created_at": "2026-12-10T09:52:04.143Z"
+    },
+    {
       "id": "433b28aa-6539-4d4d-ac6f-c37acbde70cd",
       "title": "The Prince Of Forgiveness",
       "category": "Thumbnail / Video",
