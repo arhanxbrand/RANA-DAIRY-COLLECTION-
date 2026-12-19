@@ -37,6 +37,20 @@
   },
   "works": [
     {
+      "id": "971003b4-2899-4ca4-b0ca-8f37aa398206",
+      "title": "Antman Fake death Thumbnail",
+      "category": "MOVIES EXPLAINED THUMBNAILS",
+      "description": null,
+      "featured": true,
+      "cover": false,
+      "image_path": "images/971003b4-2899-4ca4-b0ca-8f37aa398206.webp",
+      "thumb_path": "images/971003b4-2899-4ca4-b0ca-8f37aa398206-thumb.webp",
+      "width": 1800,
+      "height": 1011,
+      "size_bytes": 495238,
+      "created_at": "2026-12-19T08:16:10.948Z"
+    },
+    {
       "id": "c16781dd-8181-4378-aeae-57c0abb1948e",
       "title": "TONY STARK TO DOOM STORY",
       "category": "MOVIES EXPLAINED THUMBNAILS",
