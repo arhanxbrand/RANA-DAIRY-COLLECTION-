@@ -37,6 +37,20 @@
   },
   "works": [
     {
+      "id": "4ffd1d69-c802-4cd0-aa76-c2a5f607467d",
+      "title": "antman final circle 1280x720",
+      "category": "MOVIES EXPLAINED THUMBNAILS",
+      "description": null,
+      "featured": true,
+      "cover": false,
+      "image_path": "images/4ffd1d69-c802-4cd0-aa76-c2a5f607467d.webp",
+      "thumb_path": "images/4ffd1d69-c802-4cd0-aa76-c2a5f607467d-thumb.webp",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 159918,
+      "created_at": "2026-12-19T08:16:47.712Z"
+    },
+    {
       "id": "971003b4-2899-4ca4-b0ca-8f37aa398206",
       "title": "Antman Fake death Thumbnail",
       "category": "MOVIES EXPLAINED THUMBNAILS",
